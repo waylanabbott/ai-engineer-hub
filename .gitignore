@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# discovery output (contains raw API data)
+/discovery/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
