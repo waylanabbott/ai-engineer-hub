@@ -16,6 +16,7 @@ export type Database = {
           display_name: string | null
           current_level: number
           start_date: string | null
+          role: string
           created_at: string
           updated_at: string
         }
@@ -25,6 +26,7 @@ export type Database = {
           display_name?: string | null
           current_level?: number
           start_date?: string | null
+          role?: string
           created_at?: string
           updated_at?: string
         }
@@ -34,6 +36,7 @@ export type Database = {
           display_name?: string | null
           current_level?: number
           start_date?: string | null
+          role?: string
           created_at?: string
           updated_at?: string
         }
@@ -95,7 +98,8 @@ export type Database = {
           is_current: boolean
           submitted_at: string | null
           reviewed_at: string | null
-          reviewer_notes: string | null
+          reviewed_by: string | null
+          review_notes: string | null
           created_at: string
           updated_at: string
         }
@@ -109,7 +113,8 @@ export type Database = {
           is_current?: boolean
           submitted_at?: string | null
           reviewed_at?: string | null
-          reviewer_notes?: string | null
+          reviewed_by?: string | null
+          review_notes?: string | null
           created_at?: string
           updated_at?: string
         }
@@ -123,7 +128,8 @@ export type Database = {
           is_current?: boolean
           submitted_at?: string | null
           reviewed_at?: string | null
-          reviewer_notes?: string | null
+          reviewed_by?: string | null
+          review_notes?: string | null
           created_at?: string
           updated_at?: string
         }

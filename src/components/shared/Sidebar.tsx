@@ -19,10 +19,12 @@ import {
   LogOut,
   Menu,
   Sparkles,
+  Shield,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useState } from "react";
+import { useProfile } from "@/lib/hooks/useProfile";
 
 const navItems = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
@@ -40,6 +42,8 @@ const navItems = [
 function NavContent({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   const router = useRouter();
+  const profile = useProfile();
+  const isAdmin = profile?.role === "admin";
 
   async function handleLogout() {
     const supabase = createClient();
@@ -61,7 +65,7 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
         </div>
       </div>
 
-      <nav className="flex-1 space-y-0.5 px-3">
+      <nav className="flex-1 space-y-0.5 px-3 overflow-y-auto">
         <p className="px-3 pb-2 pt-4 text-[10px] font-semibold uppercase tracking-widest text-sidebar-muted">
           Navigation
         </p>
@@ -95,6 +99,27 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
             </Link>
           );
         })}
+
+        {isAdmin && (
+          <>
+            <p className="px-3 pb-2 pt-6 text-[10px] font-semibold uppercase tracking-widest text-sidebar-muted">
+              Admin
+            </p>
+            <Link
+              href="/admin"
+              onClick={onNavigate}
+              className={cn(
+                "flex items-center gap-3 rounded-lg px-3 py-2 text-[13px] transition-all",
+                pathname.startsWith("/admin")
+                  ? "bg-sidebar-accent text-sidebar-accent-foreground font-medium shadow-sm"
+                  : "text-sidebar-foreground/60 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
+              )}
+            >
+              <Shield className="h-4 w-4 shrink-0" />
+              Team Review
+            </Link>
+          </>
+        )}
       </nav>
 
       <div className="border-t border-sidebar-border p-3">
@@ -130,7 +155,10 @@ export function MobileSidebar() {
           </Button>
         }
       />
-      <SheetContent side="left" className="w-[260px] p-0 bg-sidebar border-sidebar-border">
+      <SheetContent
+        side="left"
+        className="w-[260px] p-0 bg-sidebar border-sidebar-border"
+      >
         <NavContent onNavigate={() => setOpen(false)} />
       </SheetContent>
     </Sheet>

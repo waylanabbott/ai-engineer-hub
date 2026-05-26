@@ -5,6 +5,7 @@ import Link from "next/link";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { LevelBadge } from "@/components/shared/LevelBadge";
 import { ProofUploader } from "@/components/curriculum/ProofUploader";
+import { CourseViewer } from "@/components/curriculum/CourseViewer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -44,6 +45,8 @@ export function RequirementDetail({
   const [isPending, startTransition] = useTransition();
   const currentStatus = submission?.status ?? "todo";
   const currentIdx = STATUS_STEPS.findIndex((s) => s.key === currentStatus);
+  const hasExternalUrl =
+    requirement.source_url && !requirement.source_url.startsWith("/");
 
   function handleStatusChange(status: string) {
     startTransition(async () => {
@@ -75,7 +78,9 @@ export function RequirementDetail({
                   `Level ${requirement.level}`}
               </span>
               <span className="opacity-40">/</span>
-              <span>{TRACK_LABEL[requirement.track] ?? requirement.track}</span>
+              <span>
+                {TRACK_LABEL[requirement.track] ?? requirement.track}
+              </span>
               <span className="opacity-40">/</span>
               <span className="capitalize">
                 {requirement.category.replace(/_/g, " ")}
@@ -104,20 +109,16 @@ export function RequirementDetail({
                 </Button>
               </Link>
             ) : (
-              <a
-                href={requirement.source_url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Button size="sm" className="gap-2">
-                  <ExternalLink className="h-3.5 w-3.5" />
-                  Open course
-                </Button>
-              </a>
+              <CourseViewer
+                url={requirement.source_url}
+                title={requirement.title}
+              />
             )}
           </div>
         )}
       </div>
+
+      {/* Course content panel (shown inline when viewer is open) */}
 
       {requirement.description && (
         <Card>
