@@ -1,0 +1,81 @@
+name: Sync commits to Linear
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  create-linear-issue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Create Linear issue from push
+        env:
+          LINEAR_API_KEY: ${{ secrets.LINEAR_API_KEY }}
+          LINEAR_TEAM_ID: "5119a93a-2ce0-48d1-a0a8-e58d1a597818"
+          LINEAR_ASSIGNEE_ID: "b0fda658-ee8d-4d16-a46a-a350eea4b6e9"
+          LINEAR_DONE_STATE_ID: "230a8063-9aeb-45f4-9c42-a226a08cd933"
+        run: |
+          COMMIT_MSG=$(git log -1 --pretty=%s)
+          COMMIT_BODY=$(git log -1 --pretty=%b)
+          COMMIT_SHA=$(git log -1 --pretty=%H)
+          COMMIT_SHORT=$(git log -1 --pretty=%h)
+          COMMIT_AUTHOR=$(git log -1 --pretty=%an)
+
+          # Build description with commit details
+          DESC="**Commit:** [\`${COMMIT_SHORT}\`](https://github.com/${{ github.repository }}/commit/${COMMIT_SHA})\n**Author:** ${COMMIT_AUTHOR}\n**Branch:** main\n\n${COMMIT_BODY}"
+
+          # Detect labels based on changed files
+          CHANGED=$(git diff --name-only HEAD~1 HEAD 2>/dev/null || echo "")
+          LABEL_IDS=""
+
+          if echo "$CHANGED" | grep -q "supabase/migrations"; then
+            LABEL_IDS="\"573148d6-1283-46c4-8ea8-b561be2e36ce\""
+          fi
+          if echo "$CHANGED" | grep -q "src/app\|src/components"; then
+            [ -n "$LABEL_IDS" ] && LABEL_IDS="${LABEL_IDS}, "
+            LABEL_IDS="${LABEL_IDS}\"9cae8928-429e-40cf-bdcc-845eed996422\""
+          fi
+          if echo "$CHANGED" | grep -q "middleware\|auth\|login\|callback"; then
+            [ -n "$LABEL_IDS" ] && LABEL_IDS="${LABEL_IDS}, "
+            LABEL_IDS="${LABEL_IDS}\"66196f23-f5a6-4113-8d43-eace38f045e5\""
+          fi
+          if echo "$CHANGED" | grep -q "discover\|discovery"; then
+            [ -n "$LABEL_IDS" ] && LABEL_IDS="${LABEL_IDS}, "
+            LABEL_IDS="${LABEL_IDS}\"860b0deb-6a66-4c4e-8f63-e6408d2d4810\""
+          fi
+
+          # Default to empty array if no labels matched
+          if [ -z "$LABEL_IDS" ]; then
+            LABEL_IDS_JSON="[]"
+          else
+            LABEL_IDS_JSON="[${LABEL_IDS}]"
+          fi
+
+          # Skip merge commits and version bumps
+          if echo "$COMMIT_MSG" | grep -qE "^Merge |^v[0-9]|^\[skip linear\]"; then
+            echo "Skipping: $COMMIT_MSG"
+            exit 0
+          fi
+
+          PAYLOAD=$(jq -n \
+            --arg teamId "$LINEAR_TEAM_ID" \
+            --arg assigneeId "$LINEAR_ASSIGNEE_ID" \
+            --arg stateId "$LINEAR_DONE_STATE_ID" \
+            --arg title "$COMMIT_MSG" \
+            --arg desc "$DESC" \
+            --argjson labelIds "$LABEL_IDS_JSON" \
+            '{
+              query: "mutation($input: IssueCreateInput!) { issueCreate(input: $input) { success issue { identifier title url } } }",
+              variables: { input: { teamId: $teamId, assigneeId: $assigneeId, stateId: $stateId, title: $title, description: $desc, labelIds: $labelIds } }
+            }')
+
+          RESULT=$(curl -s -X POST "https://api.linear.app/graphql" \
+            -H "Content-Type: application/json" \
+            -H "Authorization: $LINEAR_API_KEY" \
+            -d "$PAYLOAD")
+
+          echo "$RESULT" | jq '.data.issueCreate.issue'
