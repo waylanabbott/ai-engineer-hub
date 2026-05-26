@@ -111,7 +111,7 @@ export function AdminEngineerView({
 
       <div className="glass-card rounded-2xl p-6">
         <div className="flex items-center gap-4">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-purple-600 text-white text-lg font-bold shrink-0">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-david-red text-white text-lg font-bold shrink-0">
             {(engineer.display_name ?? engineer.email)?.[0]?.toUpperCase() ??
               "?"}
           </div>
@@ -130,7 +130,7 @@ export function AdminEngineerView({
         </div>
         <div className="mt-4 h-2.5 w-full rounded-full bg-muted/50 overflow-hidden">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 transition-all duration-500"
+            className="h-full rounded-full bg-david-red transition-all duration-500"
             style={{ width: `${pct}%` }}
           />
         </div>
@@ -245,7 +245,7 @@ export function AdminEngineerView({
                         href={req.submission.proof_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs text-blue-600 hover:underline dark:text-blue-400"
+                        className="inline-flex items-center gap-1 text-xs text-david-red hover:underline"
                       >
                         <ExternalLink className="h-3 w-3" />
                         View proof

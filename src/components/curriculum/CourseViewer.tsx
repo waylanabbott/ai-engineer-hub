@@ -26,9 +26,11 @@ function canEmbed(url: string): boolean {
 export function CourseViewer({
   url,
   title,
+  onOpen,
 }: {
   url: string;
   title: string;
+  onOpen?: () => void;
 }) {
   const [mode, setMode] = useState<"closed" | "panel" | "fullscreen">("closed");
   const [loadError, setLoadError] = useState(false);
@@ -41,20 +43,20 @@ export function CourseViewer({
         {embeddable ? (
           <Button
             size="sm"
-            className="gap-2 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-lg shadow-blue-500/20"
-            onClick={() => setMode("panel")}
+            className="gap-2 bg-david-red hover:bg-david-red-light shadow-lg shadow-david-red/20 text-white"
+            onClick={() => { onOpen?.(); setMode("panel"); }}
           >
             Open course
           </Button>
         ) : null}
-        <a href={url} target="_blank" rel="noopener noreferrer">
+        <a href={url} target="_blank" rel="noopener noreferrer" onClick={() => onOpen?.()}>
           <Button
             variant={embeddable ? "outline" : "default"}
             size="sm"
             className={
               embeddable
                 ? "gap-2"
-                : "gap-2 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-lg shadow-blue-500/20"
+                : "gap-2 bg-david-red hover:bg-david-red-light shadow-lg shadow-david-red/20 text-white"
             }
           >
             <ExternalLink className="h-3.5 w-3.5" />

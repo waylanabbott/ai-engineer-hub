@@ -48,7 +48,13 @@ export function RequirementDetail({
   const hasExternalUrl =
     requirement.source_url && !requirement.source_url.startsWith("/");
 
+  const isLocked =
+    currentStatus === "submitted" ||
+    currentStatus === "approved" ||
+    currentStatus === "needs_revision";
+
   function handleStatusChange(status: string) {
+    if (isLocked) return;
     startTransition(async () => {
       try {
         await updateSubmissionStatus(requirement.id, status);
@@ -57,6 +63,12 @@ export function RequirementDetail({
         toast.error("Failed to update status");
       }
     });
+  }
+
+  function handleOpenCourse() {
+    if (currentStatus === "todo") {
+      handleStatusChange("in_progress");
+    }
   }
 
   return (
@@ -99,7 +111,7 @@ export function RequirementDetail({
         {requirement.source_url && (
           <div>
             {requirement.source_url.startsWith("/") ? (
-              <Link href={requirement.source_url}>
+              <Link href={requirement.source_url} onClick={handleOpenCourse}>
                 <Button variant="outline" size="sm" className="gap-2">
                   <ExternalLink className="h-3.5 w-3.5" />
                   Go to{" "}
@@ -112,6 +124,7 @@ export function RequirementDetail({
               <CourseViewer
                 url={requirement.source_url}
                 title={requirement.title}
+                onOpen={handleOpenCourse}
               />
             )}
           </div>
@@ -173,39 +186,73 @@ export function RequirementDetail({
               const isActive = step.key === currentStatus;
               const isPast = idx < currentIdx;
               const isFuture = idx > currentIdx;
+              const isClickable =
+                !isLocked &&
+                (step.key === "todo" || step.key === "in_progress");
 
               return (
                 <div key={step.key} className="flex items-center flex-1">
-                  <button
-                    onClick={() => handleStatusChange(step.key)}
-                    disabled={isPending}
-                    className={`flex flex-col items-center gap-1.5 w-full rounded-lg py-3 px-1 transition-all text-center ${
-                      isActive
-                        ? "bg-primary/10 ring-1 ring-primary/20"
-                        : "hover:bg-muted"
-                    } ${isPending ? "opacity-50" : ""}`}
-                  >
-                    <Icon
-                      className={`h-4 w-4 ${
+                  {isClickable ? (
+                    <button
+                      onClick={() => handleStatusChange(step.key)}
+                      disabled={isPending}
+                      className={`flex flex-col items-center gap-1.5 w-full rounded-lg py-3 px-1 transition-all text-center ${
                         isActive
-                          ? "text-primary"
-                          : isPast
-                            ? "text-green-500"
-                            : "text-muted-foreground/40"
-                      }`}
-                    />
-                    <span
-                      className={`text-[11px] leading-tight ${
+                          ? "bg-primary/10 ring-1 ring-primary/20"
+                          : "hover:bg-muted cursor-pointer"
+                      } ${isPending ? "opacity-50" : ""}`}
+                    >
+                      <Icon
+                        className={`h-4 w-4 ${
+                          isActive
+                            ? "text-primary"
+                            : isPast
+                              ? "text-green-500"
+                              : "text-muted-foreground/40"
+                        }`}
+                      />
+                      <span
+                        className={`text-[11px] leading-tight ${
+                          isActive
+                            ? "font-medium text-primary"
+                            : isFuture
+                              ? "text-muted-foreground/50"
+                              : "text-muted-foreground"
+                        }`}
+                      >
+                        {step.label}
+                      </span>
+                    </button>
+                  ) : (
+                    <div
+                      className={`flex flex-col items-center gap-1.5 w-full rounded-lg py-3 px-1 text-center ${
                         isActive
-                          ? "font-medium text-primary"
-                          : isFuture
-                            ? "text-muted-foreground/50"
-                            : "text-muted-foreground"
+                          ? "bg-primary/10 ring-1 ring-primary/20"
+                          : ""
                       }`}
                     >
-                      {step.label}
-                    </span>
-                  </button>
+                      <Icon
+                        className={`h-4 w-4 ${
+                          isActive
+                            ? "text-primary"
+                            : isPast
+                              ? "text-green-500"
+                              : "text-muted-foreground/40"
+                        }`}
+                      />
+                      <span
+                        className={`text-[11px] leading-tight ${
+                          isActive
+                            ? "font-medium text-primary"
+                            : isFuture
+                              ? "text-muted-foreground/50"
+                              : "text-muted-foreground"
+                        }`}
+                      >
+                        {step.label}
+                      </span>
+                    </div>
+                  )}
                   {idx < STATUS_STEPS.length - 1 && (
                     <div
                       className={`h-px w-4 shrink-0 ${

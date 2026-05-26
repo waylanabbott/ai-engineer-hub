@@ -8,6 +8,7 @@ type Profile = {
   email: string;
   display_name: string | null;
   role: string;
+  has_admin_access: boolean;
 };
 
 export function useProfile() {
@@ -23,7 +24,14 @@ export function useProfile() {
         .eq("id", user.id)
         .single()
         .then(({ data }) => {
-          if (data) setProfile(data as Profile);
+          if (data) {
+          const d = data as Omit<Profile, "has_admin_access">;
+          setProfile({
+            ...d,
+            has_admin_access:
+              d.role === "admin" || d.email.endsWith("@getdavid.ai"),
+          });
+        }
         });
     });
   }, []);

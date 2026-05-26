@@ -9,7 +9,7 @@ export function AdminToggle() {
   const pathname = usePathname();
   const router = useRouter();
 
-  if (profile?.role !== "admin") return null;
+  if (!profile?.has_admin_access) return null;
 
   const isInAdmin = pathname.startsWith("/admin");
 
@@ -25,7 +25,7 @@ export function AdminToggle() {
         </>
       ) : (
         <>
-          <Shield className="h-3.5 w-3.5 text-purple-500" />
+          <Shield className="h-3.5 w-3.5 text-david-red" />
           Enter Admin
         </>
       )}

@@ -14,6 +14,7 @@ export type Database = {
           id: string
           email: string
           display_name: string | null
+          avatar_url: string | null
           current_level: number
           start_date: string | null
           role: string
@@ -24,6 +25,7 @@ export type Database = {
           id?: string
           email: string
           display_name?: string | null
+          avatar_url?: string | null
           current_level?: number
           start_date?: string | null
           role?: string
@@ -34,6 +36,7 @@ export type Database = {
           id?: string
           email?: string
           display_name?: string | null
+          avatar_url?: string | null
           current_level?: number
           start_date?: string | null
           role?: string

@@ -12,11 +12,14 @@ async function requireAdmin() {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("role")
+    .select("role, email")
     .eq("id", user.id)
     .single();
 
-  if (profile?.role !== "admin") throw new Error("Forbidden");
+  const isAdmin =
+    profile?.role === "admin" ||
+    profile?.email?.endsWith("@getdavid.ai");
+  if (!isAdmin) throw new Error("Forbidden");
 
   return { supabase, user };
 }
@@ -39,6 +42,23 @@ export async function adminApproveSubmission(
     .eq("user_id", userId)
     .eq("requirement_id", requirementId)
     .eq("is_current", true);
+
+  if (error) throw new Error(error.message);
+
+  revalidatePath("/admin");
+  revalidatePath(`/admin/${userId}`);
+}
+
+export async function adminUpdateEngineerLevel(
+  userId: string,
+  level: number
+) {
+  const { supabase } = await requireAdmin();
+
+  const { error } = await supabase
+    .from("profiles")
+    .update({ current_level: level })
+    .eq("id", userId);
 
   if (error) throw new Error(error.message);
 

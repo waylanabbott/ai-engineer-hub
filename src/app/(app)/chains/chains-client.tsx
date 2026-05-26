@@ -263,7 +263,7 @@ function ChainCard({ chain }: { chain: Tables<"prompt_chains"> }) {
             href={chain.demo_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs text-blue-600 hover:underline"
+            className="inline-flex items-center gap-1 text-xs text-david-red hover:underline"
           >
             <ExternalLink className="h-3 w-3" />
             View demo

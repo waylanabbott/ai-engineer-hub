@@ -182,7 +182,7 @@ export function PRsClient({ prs }: { prs: Tables<"open_claw_prs">[] }) {
                       href={pr.pr_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-sm text-blue-600 hover:underline"
+                      className="inline-flex items-center gap-1 text-sm text-david-red hover:underline"
                     >
                       View
                       <ExternalLink className="h-3 w-3" />

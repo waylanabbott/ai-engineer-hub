@@ -47,8 +47,8 @@ const docTypeLabels: Record<string, string> = {
 };
 
 const docTypeColors: Record<string, string> = {
-  runbook: "bg-blue-50 text-blue-700 border-blue-200",
-  sop: "bg-purple-50 text-purple-700 border-purple-200",
+  runbook: "bg-david-red/10 text-david-red border-david-red/20",
+  sop: "bg-muted text-foreground/70 border-border",
   architecture: "bg-amber-50 text-amber-700 border-amber-200",
   postmortem: "bg-red-50 text-red-700 border-red-200",
   guide: "bg-green-50 text-green-700 border-green-200",
@@ -248,7 +248,7 @@ export function DocsClient({ docs }: { docs: Tables<"internal_docs">[] }) {
                     href={doc.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sm text-blue-600 hover:underline"
+                    className="inline-flex items-center gap-1 text-sm text-david-red hover:underline"
                   >
                     <ExternalLink className="h-4 w-4" />
                   </a>

@@ -40,7 +40,7 @@ export function UpNextList({ items }: { items: UpNextItem[] }) {
             <p className="text-sm font-medium truncate">{item.title}</p>
             <p className="text-xs text-muted-foreground">
               {item.status === "in_progress" ? (
-                <span className="text-blue-600 dark:text-blue-400">In progress</span>
+                <span className="text-david-red">In progress</span>
               ) : (
                 TRACK_LABELS[item.track] ?? item.track
               )}

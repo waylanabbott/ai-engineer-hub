@@ -118,7 +118,7 @@ export default async function DashboardPage() {
         </div>
         <div className="h-2.5 w-full rounded-full bg-muted/50 overflow-hidden">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 transition-all duration-700"
+            className="h-full rounded-full bg-david-red transition-all duration-700"
             style={{ width: `${overallPct}%` }}
           />
         </div>

@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { getPresignedUploadUrl } from "@/lib/s3";
 
 export async function POST(request: Request) {
   const supabase = await createClient();
@@ -12,9 +11,27 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const { fileName, contentType } = await request.json();
-  const key = `uploads/${user.id}/${Date.now()}-${fileName}`;
-  const { uploadUrl, publicUrl } = await getPresignedUploadUrl(key, contentType);
+  const formData = await request.formData();
+  const file = formData.get("file") as File | null;
 
-  return NextResponse.json({ uploadUrl, publicUrl });
+  if (!file) {
+    return NextResponse.json({ error: "No file provided" }, { status: 400 });
+  }
+
+  const ext = file.name.split(".").pop() ?? "bin";
+  const path = `${user.id}/${Date.now()}.${ext}`;
+
+  const { error } = await supabase.storage
+    .from("proof-uploads")
+    .upload(path, file, { contentType: file.type, upsert: false });
+
+  if (error) {
+    return NextResponse.json({ error: error.message }, { status: 500 });
+  }
+
+  const { data: urlData } = supabase.storage
+    .from("proof-uploads")
+    .getPublicUrl(path);
+
+  return NextResponse.json({ publicUrl: urlData.publicUrl });
 }

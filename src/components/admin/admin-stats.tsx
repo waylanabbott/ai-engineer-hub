@@ -1,0 +1,139 @@
+"use client";
+
+import { useMemo } from "react";
+import { Clock, RotateCcw, AlertCircle } from "lucide-react";
+
+type Submission = {
+  user_id: string;
+  status: string;
+  submitted_at: string | null;
+  reviewed_at: string | null;
+  updated_at: string;
+};
+
+type Engineer = {
+  id: string;
+  display_name: string | null;
+  email: string;
+};
+
+export function AdminStats({
+  submissions,
+  engineers,
+}: {
+  submissions: Submission[];
+  engineers: Engineer[];
+}) {
+  const stats = useMemo(() => {
+    const now = Date.now();
+
+    const reviewed = submissions.filter(
+      (s) =>
+        s.submitted_at &&
+        s.reviewed_at &&
+        (s.status === "approved" || s.status === "needs_revision")
+    );
+    const approvalDays = reviewed.map((s) => {
+      const sub = new Date(s.submitted_at!).getTime();
+      const rev = new Date(s.reviewed_at!).getTime();
+      return (rev - sub) / (1000 * 60 * 60 * 24);
+    });
+    const avgApprovalDays =
+      approvalDays.length > 0
+        ? Math.round(
+            (approvalDays.reduce((a, b) => a + b, 0) / approvalDays.length) * 10
+          ) / 10
+        : null;
+
+    const revisionCount = submissions.filter(
+      (s) => s.status === "needs_revision"
+    ).length;
+    const totalReviewed = reviewed.length;
+    const revisionRate =
+      totalReviewed > 0 ? Math.round((revisionCount / totalReviewed) * 100) : 0;
+
+    const staleDays = 7;
+    const staleEngineers = engineers.filter((eng) => {
+      const engSubs = submissions.filter((s) => s.user_id === eng.id);
+      if (engSubs.length === 0) return true;
+      const lastActivity = Math.max(
+        ...engSubs.map((s) => new Date(s.updated_at).getTime())
+      );
+      return (now - lastActivity) / (1000 * 60 * 60 * 24) > staleDays;
+    });
+
+    return { avgApprovalDays, revisionRate, revisionCount, totalReviewed, staleEngineers };
+  }, [submissions, engineers]);
+
+  return (
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      {/* Time to approve */}
+      <div className="glass-card rounded-2xl p-5">
+        <div className="flex items-center gap-2 mb-2">
+          <Clock className="h-4 w-4 text-david-red" />
+          <span className="text-xs text-muted-foreground uppercase tracking-wider font-medium">
+            Avg Review Time
+          </span>
+        </div>
+        <p className="text-2xl font-bold tabular-nums">
+          {stats.avgApprovalDays !== null ? (
+            <>
+              {stats.avgApprovalDays}
+              <span className="text-sm font-normal text-muted-foreground ml-1">
+                days
+              </span>
+            </>
+          ) : (
+            <span className="text-sm font-normal text-muted-foreground">
+              No data yet
+            </span>
+          )}
+        </p>
+      </div>
+
+      {/* Revision rate */}
+      <div className="glass-card rounded-2xl p-5">
+        <div className="flex items-center gap-2 mb-2">
+          <RotateCcw className="h-4 w-4 text-amber-500" />
+          <span className="text-xs text-muted-foreground uppercase tracking-wider font-medium">
+            Revision Rate
+          </span>
+        </div>
+        <p className="text-2xl font-bold tabular-nums">
+          {stats.revisionRate}
+          <span className="text-sm font-normal text-muted-foreground ml-0.5">
+            %
+          </span>
+        </p>
+        <p className="text-[10px] text-muted-foreground mt-0.5">
+          {stats.revisionCount} of {stats.totalReviewed} reviewed
+        </p>
+      </div>
+
+      {/* Stale alerts */}
+      <div className="glass-card rounded-2xl p-5">
+        <div className="flex items-center gap-2 mb-2">
+          <AlertCircle
+            className={`h-4 w-4 ${stats.staleEngineers.length > 0 ? "text-red-500" : "text-green-500"}`}
+          />
+          <span className="text-xs text-muted-foreground uppercase tracking-wider font-medium">
+            Stale (7d+)
+          </span>
+        </div>
+        {stats.staleEngineers.length === 0 ? (
+          <p className="text-sm text-green-600 dark:text-green-400 font-medium">
+            All active
+          </p>
+        ) : (
+          <div className="space-y-1">
+            {stats.staleEngineers.map((eng) => (
+              <p key={eng.id} className="text-sm font-medium text-red-600 dark:text-red-400">
+                {eng.display_name ?? eng.email.split("@")[0]}
+              </p>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

@@ -5,9 +5,9 @@ import { LEVEL_TITLES } from "@/lib/utils/constants";
 import { Lock } from "lucide-react";
 
 const levelGradients: Record<number, { from: string; to: string }> = {
-  1: { from: "#22c55e", to: "#16a34a" },
-  2: { from: "#eab308", to: "#ca8a04" },
-  3: { from: "#ef4444", to: "#dc2626" },
+  1: { from: "#a3a3a3", to: "#737373" },
+  2: { from: "#c4243b", to: "#9c1d30" },
+  3: { from: "#f5f5f5", to: "#d4d4d4" },
 };
 
 export function LevelProgressCard({

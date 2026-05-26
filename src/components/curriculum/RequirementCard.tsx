@@ -74,7 +74,7 @@ export function RequirementCard({ req }: { req: RequirementWithStatus }) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1 rounded-md bg-blue-50 px-2 py-1 text-[10px] font-medium text-blue-700 hover:bg-blue-100 dark:bg-blue-950/50 dark:text-blue-300 dark:hover:bg-blue-900/50 transition-colors"
+              className="inline-flex items-center gap-1 rounded-md bg-david-red/10 px-2 py-1 text-[10px] font-medium text-david-red hover:bg-david-red/20 transition-colors"
             >
               <ExternalLink className="h-3 w-3" />
               Open

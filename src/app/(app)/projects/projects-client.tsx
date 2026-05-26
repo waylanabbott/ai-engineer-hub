@@ -268,7 +268,7 @@ function ProjectCard({ project }: { project: Tables<"projects"> }) {
         <CardContent className="space-y-3">
           <div className="flex items-center gap-3">
             {project.vercel_url && (
-              <span className="inline-flex items-center gap-1 text-xs text-blue-600">
+              <span className="inline-flex items-center gap-1 text-xs text-david-red">
                 <ExternalLink className="h-3 w-3" />
                 Live
               </span>

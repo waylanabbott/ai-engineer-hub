@@ -32,7 +32,7 @@ import { createAudit } from "@/lib/actions/audits";
 const statusConfig: Record<string, { label: string; className: string }> = {
   scheduled: {
     label: "Scheduled",
-    className: "bg-blue-50 text-blue-700 border-blue-200",
+    className: "bg-david-red/10 text-david-red border-david-red/20",
   },
   in_progress: {
     label: "In Progress",
@@ -40,7 +40,7 @@ const statusConfig: Record<string, { label: string; className: string }> = {
   },
   report_drafted: {
     label: "Report Drafted",
-    className: "bg-purple-50 text-purple-700 border-purple-200",
+    className: "bg-muted text-foreground/70 border-border",
   },
   delivered: {
     label: "Delivered",

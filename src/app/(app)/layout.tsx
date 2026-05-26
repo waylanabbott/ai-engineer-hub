@@ -6,11 +6,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     <div className="flex h-screen overflow-hidden">
       <Sidebar />
       <div className="flex flex-1 flex-col overflow-hidden">
-        <div className="h-[3px] w-full bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 shrink-0" />
-        <header className="flex h-14 items-center gap-4 border-b bg-card/80 backdrop-blur-sm px-4">
+        <div className="h-[2px] w-full bg-david-red shrink-0" />
+        <header className="flex h-14 items-center gap-4 border-b border-border bg-card/80 backdrop-blur-sm px-4">
           <div className="lg:hidden flex items-center gap-4">
             <MobileSidebar />
-            <span className="text-sm font-semibold">Progress Hub</span>
+            <span className="text-sm font-semibold tracking-tight">Progress Hub</span>
           </div>
           <div className="ml-auto">
             <AdminToggle />

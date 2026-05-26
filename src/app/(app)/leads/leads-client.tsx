@@ -65,7 +65,7 @@ const stageConfig: Record<string, { label: string; className: string }> = {
   },
   contacted: {
     label: "Contacted",
-    className: "bg-blue-50 text-blue-700 border-blue-200",
+    className: "bg-david-red/10 text-david-red border-david-red/20",
   },
   discovery_scheduled: {
     label: "Discovery",
@@ -73,7 +73,7 @@ const stageConfig: Record<string, { label: string; className: string }> = {
   },
   qualified: {
     label: "Qualified",
-    className: "bg-purple-50 text-purple-700 border-purple-200",
+    className: "bg-muted text-foreground/70 border-border",
   },
   closed_won: {
     label: "Won",

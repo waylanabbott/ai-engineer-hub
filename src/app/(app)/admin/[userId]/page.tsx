@@ -17,11 +17,14 @@ export default async function AdminEngineerPage({
 
   const { data: adminProfile } = await supabase
     .from("profiles")
-    .select("role")
+    .select("role, email")
     .eq("id", user.id)
     .single();
 
-  if (adminProfile?.role !== "admin") redirect("/");
+  const hasAdmin =
+    adminProfile?.role === "admin" ||
+    adminProfile?.email?.endsWith("@getdavid.ai");
+  if (!hasAdmin) redirect("/");
 
   const { data: engineer } = await supabase
     .from("profiles")

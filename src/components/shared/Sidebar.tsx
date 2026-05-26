@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
@@ -18,15 +19,21 @@ import {
   Presentation,
   LogOut,
   Menu,
-  Sparkles,
-  Shield,
+  Settings,
+  ListChecks,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useState } from "react";
-import { useProfile } from "@/lib/hooks/useProfile";
 
-const navItems = [
+type NavItem = {
+  href: string;
+  label: string;
+  icon: typeof LayoutDashboard;
+  emphasis?: boolean;
+};
+
+const engineerNav: NavItem[] = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
   { href: "/curriculum", label: "Curriculum", icon: BookOpen, emphasis: true },
   { href: "/projects", label: "Projects", icon: FolderKanban },
@@ -39,11 +46,14 @@ const navItems = [
   { href: "/presentations", label: "Presentations", icon: Presentation },
 ];
 
+const adminNav: NavItem[] = [
+  { href: "/admin", label: "Team Overview", icon: Users },
+  { href: "/admin/curriculum", label: "Requirements", icon: ListChecks },
+];
+
 function NavContent({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   const router = useRouter();
-  const profile = useProfile();
-  const isAdmin = profile?.role === "admin";
 
   async function handleLogout() {
     const supabase = createClient();
@@ -51,29 +61,41 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
     router.push("/login");
   }
 
+  const isAdminMode = pathname.startsWith("/admin");
+  const navItems = isAdminMode ? adminNav : engineerNav;
+
   return (
     <div className="flex h-full flex-col">
       <div className="flex items-center gap-3 px-5 py-6">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 shadow-lg shadow-blue-500/20">
-          <Sparkles className="h-4 w-4 text-white" />
-        </div>
+        <Image
+          src="/david-logo.png"
+          alt="David"
+          width={36}
+          height={36}
+          className="rounded-xl shadow-lg"
+        />
         <div>
           <p className="text-sm font-bold tracking-tight text-sidebar-foreground">
             Progress Hub
           </p>
-          <p className="text-[10px] text-sidebar-muted">AI Engineer Path</p>
+          <p className="text-[10px] text-sidebar-muted">
+            {isAdminMode ? "Admin" : "AI Engineer Path"}
+          </p>
         </div>
       </div>
 
       <nav className="flex-1 space-y-0.5 px-3 overflow-y-auto">
         <p className="px-3 pb-2 pt-4 text-[10px] font-semibold uppercase tracking-widest text-sidebar-muted">
-          Navigation
+          {isAdminMode ? "Admin" : "Navigation"}
         </p>
         {navItems.map((item) => {
           const isActive =
-            item.href === "/"
+            item.href === "/" && !isAdminMode
               ? pathname === "/"
-              : pathname.startsWith(item.href);
+              : item.href === "/admin" && isAdminMode
+                ? pathname === "/admin" ||
+                  pathname.match(/^\/admin\/[a-f0-9-]+$/)
+                : pathname.startsWith(item.href);
           const Icon = item.icon;
 
           return (
@@ -94,35 +116,28 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
               <Icon className="h-4 w-4 shrink-0" />
               {item.label}
               {item.emphasis && !isActive && (
-                <span className="ml-auto flex h-1.5 w-1.5 rounded-full bg-blue-500" />
+                <span className="ml-auto flex h-1.5 w-1.5 rounded-full bg-david-red" />
               )}
             </Link>
           );
         })}
 
-        {isAdmin && (
-          <>
-            <p className="px-3 pb-2 pt-6 text-[10px] font-semibold uppercase tracking-widest text-sidebar-muted">
-              Admin
-            </p>
-            <Link
-              href="/admin"
-              onClick={onNavigate}
-              className={cn(
-                "flex items-center gap-3 rounded-lg px-3 py-2 text-[13px] transition-all",
-                pathname.startsWith("/admin")
-                  ? "bg-sidebar-accent text-sidebar-accent-foreground font-medium shadow-sm"
-                  : "text-sidebar-foreground/60 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
-              )}
-            >
-              <Shield className="h-4 w-4 shrink-0" />
-              Team Review
-            </Link>
-          </>
-        )}
       </nav>
 
-      <div className="border-t border-sidebar-border p-3">
+      <div className="border-t border-sidebar-border p-3 space-y-0.5">
+        <Link
+          href="/settings"
+          onClick={onNavigate}
+          className={cn(
+            "flex items-center gap-3 rounded-lg px-3 py-2 text-[13px] transition-all",
+            pathname === "/settings"
+              ? "bg-sidebar-accent text-sidebar-accent-foreground font-medium shadow-sm"
+              : "text-sidebar-foreground/50 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
+          )}
+        >
+          <Settings className="h-4 w-4" />
+          Settings
+        </Link>
         <button
           onClick={handleLogout}
           className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-[13px] text-sidebar-foreground/50 transition-colors hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"

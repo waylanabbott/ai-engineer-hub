@@ -4,30 +4,30 @@ const trackConfig = {
   learn: {
     icon: BookOpen,
     label: "Learn",
-    gradient: "from-blue-500 to-blue-600",
-    bg: "bg-blue-500/10",
-    text: "text-blue-600 dark:text-blue-400",
+    bar: "bg-david-red",
+    bg: "bg-david-red/10",
+    text: "text-david-red",
   },
   build: {
     icon: Hammer,
     label: "Build",
-    gradient: "from-teal-500 to-teal-600",
-    bg: "bg-teal-500/10",
-    text: "text-teal-600 dark:text-teal-400",
+    bar: "bg-foreground/70",
+    bg: "bg-foreground/5",
+    text: "text-foreground/70",
   },
   deliver: {
     icon: Megaphone,
     label: "Deliver",
-    gradient: "from-amber-500 to-amber-600",
-    bg: "bg-amber-500/10",
-    text: "text-amber-600 dark:text-amber-400",
+    bar: "bg-david-red-light",
+    bg: "bg-david-red-light/10",
+    text: "text-david-red-light",
   },
   operate: {
     icon: Settings,
     label: "Operate",
-    gradient: "from-purple-500 to-purple-600",
-    bg: "bg-purple-500/10",
-    text: "text-purple-600 dark:text-purple-400",
+    bar: "bg-muted-foreground",
+    bg: "bg-muted-foreground/10",
+    text: "text-muted-foreground",
   },
 } as const;
 
@@ -57,7 +57,7 @@ export function TrackProgressCard({
       </div>
       <div className="h-2 w-full rounded-full bg-muted/50 overflow-hidden">
         <div
-          className={`h-full rounded-full bg-gradient-to-r ${config.gradient} transition-all duration-500`}
+          className={`h-full rounded-full ${config.bar} transition-all duration-500`}
           style={{ width: `${pct}%` }}
         />
       </div>
