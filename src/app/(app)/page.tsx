@@ -93,7 +93,7 @@ export default async function DashboardPage() {
         <div className="flex items-end justify-between mb-4">
           <div>
             <p className="text-sm text-muted-foreground">Overall Progress</p>
-            <p className="text-3xl font-bold tracking-tight tabular-nums">
+            <p className="text-3xl font-bold tracking-tight tabular-nums font-heading">
               {overallPct}%
             </p>
             {currentTitle ? (

@@ -36,7 +36,7 @@ export function LevelProgressCard({
           <Lock className="h-7 w-7 text-muted-foreground/30" />
         </div>
         <div className="text-center">
-          <p className="text-sm font-semibold">
+          <p className="text-sm font-semibold font-heading">
             {title?.full ?? `Level ${level}`}
           </p>
           <p className="text-xs text-muted-foreground">Coming soon</p>
@@ -83,13 +83,13 @@ export function LevelProgressCard({
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-xl font-bold tabular-nums">
+          <span className="text-xl font-bold tabular-nums font-heading">
             {Math.round(pct)}%
           </span>
         </div>
       </div>
       <div className="text-center">
-        <p className="text-sm font-semibold">
+        <p className="text-sm font-semibold font-heading">
           {title?.full ?? `Level ${level}`}
         </p>
         <p className="text-xs text-muted-foreground tabular-nums">

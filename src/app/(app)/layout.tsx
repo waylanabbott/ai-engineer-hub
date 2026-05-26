@@ -10,7 +10,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         <header className="flex h-14 items-center gap-4 border-b border-border bg-card/80 backdrop-blur-sm px-4">
           <div className="lg:hidden flex items-center gap-4">
             <MobileSidebar />
-            <span className="text-sm font-semibold tracking-tight">Progress Hub</span>
+            <span className="text-sm font-semibold tracking-tight font-heading">Progress Hub</span>
           </div>
           <div className="ml-auto">
             <AdminToggle />

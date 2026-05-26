@@ -143,6 +143,10 @@
   html {
     @apply font-sans;
   }
+  h1 {
+    font-family: var(--font-playfair), serif;
+    letter-spacing: -0.01em;
+  }
 }
 
 .bg-dot-pattern {

@@ -68,7 +68,7 @@ export function CurriculumClient({
       <div className="glass-card rounded-2xl p-5">
         <div className="flex items-end justify-between mb-3">
           <div>
-            <p className="text-2xl font-bold tabular-nums">{pct}%</p>
+            <p className="text-2xl font-bold tabular-nums font-heading">{pct}%</p>
             <p className="text-xs text-muted-foreground">
               {approvedCount} of {totalCount} completed
               {inProgressCount > 0 && (

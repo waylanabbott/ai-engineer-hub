@@ -75,7 +75,7 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
           className="rounded-xl shadow-lg"
         />
         <div>
-          <p className="text-sm font-bold tracking-tight text-sidebar-foreground">
+          <p className="text-sm font-bold tracking-tight text-sidebar-foreground font-heading">
             Progress Hub
           </p>
           <p className="text-[10px] text-sidebar-muted">
