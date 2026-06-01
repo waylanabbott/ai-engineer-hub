@@ -11,35 +11,47 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const { promptText, category } = await request.json();
+  let body: { promptText: string; category: string };
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
+  }
 
-  const message = await anthropic.messages.create({
-    model: "claude-sonnet-4-5-20250514",
-    max_tokens: 1024,
-    messages: [
-      {
-        role: "user",
-        content: `Suggest improvements for this ${category} prompt:
+  const { promptText, category } = body;
+  if (!promptText || !category) {
+    return NextResponse.json({ error: "Missing required fields: promptText, category" }, { status: 400 });
+  }
+
+  try {
+    const message = await anthropic.messages.create({
+      model: "claude-sonnet-4-5-20250514",
+      max_tokens: 1024,
+      system: "You are a structured data assistant. Respond with valid JSON only — no markdown, no commentary.",
+      messages: [
+        {
+          role: "user",
+          content: `Suggest improvements for this ${category} prompt:
 
 "${promptText}"
 
 Provide 2-3 improved versions with rationale for each change.
 
-Format as JSON: { "suggestions": [{ "improved_text": string, "rationale": string }] }`,
-      },
-    ],
-  });
+Return JSON: { "suggestions": [{ "improved_text": string, "rationale": string }] }`,
+        },
+        { role: "assistant", content: "{" },
+      ],
+    });
 
-  const content = message.content[0];
-  if (content.type !== "text") {
-    return NextResponse.json({ error: "Unexpected response" }, { status: 500 });
-  }
+    const content = message.content[0];
+    if (content.type !== "text") {
+      return NextResponse.json({ error: "Unexpected response format" }, { status: 502 });
+    }
 
-  try {
-    const jsonMatch = content.text.match(/\{[\s\S]*\}/);
-    const result = jsonMatch ? JSON.parse(jsonMatch[0]) : {};
+    const result = JSON.parse("{" + content.text);
     return NextResponse.json(result);
-  } catch {
-    return NextResponse.json({ raw: content.text });
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : "AI request failed";
+    return NextResponse.json({ error: msg }, { status: 502 });
   }
 }

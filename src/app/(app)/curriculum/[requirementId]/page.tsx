@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { notFound } from "next/navigation";
 import { RequirementDetail } from "./requirement-detail";
+
+export const metadata: Metadata = { title: "Requirement — Progress Hub" };
 
 export default async function RequirementDetailPage({
   params,

@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { notFound } from "next/navigation";
 import { ProjectDetail } from "./project-detail";
+
+export const metadata: Metadata = { title: "Project — Progress Hub" };
 
 export default async function ProjectDetailPage({
   params,

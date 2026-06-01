@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import type { Tables } from "@/lib/supabase/types";
 import Link from "next/link";
@@ -6,6 +7,8 @@ import { Badge } from "@/components/ui/badge";
 import { LevelBadge } from "@/components/shared/LevelBadge";
 import { Presentation, ArrowRight, Lock } from "lucide-react";
 import { LEVEL_TITLES } from "@/lib/utils/constants";
+
+export const metadata: Metadata = { title: "Presentations — Progress Hub" };
 
 const statusLabel: Record<string, string> = {
   not_started: "Not Started",

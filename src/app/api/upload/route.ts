@@ -18,6 +18,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "No file provided" }, { status: 400 });
   }
 
+  if (file.size > 10 * 1024 * 1024) {
+    return NextResponse.json({ error: "File too large (max 10MB)" }, { status: 400 });
+  }
+
   const ext = file.name.split(".").pop() ?? "bin";
   const path = `${user.id}/${Date.now()}.${ext}`;
 

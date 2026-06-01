@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { AdminCurriculumClient } from "./admin-curriculum-client";
+
+export const metadata: Metadata = { title: "Requirements — Progress Hub" };
 
 export default async function AdminCurriculumPage() {
   const supabase = await createClient();

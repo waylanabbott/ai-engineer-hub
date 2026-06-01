@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { Users, CheckCircle2, Send } from "lucide-react";
@@ -7,6 +8,8 @@ import { VelocityChart } from "@/components/admin/velocity-chart";
 import { BottleneckHeatmap } from "@/components/admin/bottleneck-heatmap";
 import { TrackCoverage } from "@/components/admin/track-coverage";
 import { AdminStats } from "@/components/admin/admin-stats";
+
+export const metadata: Metadata = { title: "Team Overview — Progress Hub" };
 
 export default async function AdminPage() {
   const supabase = await createClient();

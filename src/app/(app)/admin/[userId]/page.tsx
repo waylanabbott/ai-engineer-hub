@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { redirect, notFound } from "next/navigation";
 import { AdminEngineerView } from "./admin-engineer-view";
 import type { Tables } from "@/lib/supabase/types";
+
+export const metadata: Metadata = { title: "Engineer — Progress Hub" };
 
 export default async function AdminEngineerPage({
   params,

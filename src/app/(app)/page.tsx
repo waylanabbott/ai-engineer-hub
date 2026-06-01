@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { LevelProgressCard } from "@/components/dashboard/LevelProgressCard";
 import { TrackProgressCard } from "@/components/dashboard/TrackProgressCard";
 import { UpNextList } from "@/components/dashboard/UpNextList";
 import { LEVEL_TITLES } from "@/lib/utils/constants";
+
+export const metadata: Metadata = { title: "Dashboard — Progress Hub" };
 
 export default async function DashboardPage() {
   const supabase = await createClient();

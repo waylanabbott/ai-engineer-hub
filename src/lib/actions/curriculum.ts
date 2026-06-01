@@ -2,6 +2,9 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { z } from "zod/v4";
+
+const statusSchema = z.enum(["todo", "in_progress", "submitted", "approved", "needs_revision"]);
 
 export async function updateSubmissionStatus(
   requirementId: string,
@@ -13,16 +16,19 @@ export async function updateSubmissionStatus(
   } = await supabase.auth.getUser();
   if (!user) throw new Error("Unauthorized");
 
+  const parsedStatus = statusSchema.parse(status);
+  const reqId = z.string().uuid().parse(requirementId);
+
   const now = new Date().toISOString();
 
   const { error } = await supabase.from("submissions").upsert(
     {
       user_id: user.id,
-      requirement_id: requirementId,
-      status,
+      requirement_id: reqId,
+      status: parsedStatus,
       is_current: true,
-      submitted_at: status === "submitted" ? now : undefined,
-      reviewed_at: status === "approved" ? now : undefined,
+      submitted_at: parsedStatus === "submitted" ? now : undefined,
+      reviewed_at: parsedStatus === "approved" ? now : undefined,
     },
     { onConflict: "user_id,requirement_id,is_current" }
   );
@@ -40,18 +46,18 @@ export async function submitProof(formData: FormData) {
   } = await supabase.auth.getUser();
   if (!user) throw new Error("Unauthorized");
 
-  const requirementId = formData.get("requirementId") as string;
-  const proofUrl = formData.get("proofUrl") as string | null;
-  const proofNotes = formData.get("proofNotes") as string | null;
-  const status = (formData.get("status") as string) || "submitted";
+  const requirementId = z.string().uuid().parse(formData.get("requirementId"));
+  const proofUrl = z.string().url().optional().parse(formData.get("proofUrl") || undefined);
+  const proofNotes = z.string().max(2000).optional().parse(formData.get("proofNotes") || undefined);
+  const status = statusSchema.parse(formData.get("status") || "submitted");
 
   const { error } = await supabase.from("submissions").upsert(
     {
       user_id: user.id,
       requirement_id: requirementId,
       status,
-      proof_url: proofUrl || undefined,
-      proof_notes: proofNotes || undefined,
+      proof_url: proofUrl,
+      proof_notes: proofNotes,
       is_current: true,
       submitted_at: new Date().toISOString(),
     },

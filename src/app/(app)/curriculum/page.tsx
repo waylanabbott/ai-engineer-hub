@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { CurriculumClient } from "./curriculum-client";
 import type { Tables } from "@/lib/supabase/types";
+
+export const metadata: Metadata = { title: "Curriculum — Progress Hub" };
 
 export default async function CurriculumPage() {
   const supabase = await createClient();
