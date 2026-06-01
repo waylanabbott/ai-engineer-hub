@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import type { Tables } from "@/lib/supabase/types";
 import { DocsClient } from "./docs-client";
 
-export const metadata: Metadata = { title: "Docs — Progress Hub" };
+export const metadata: Metadata = { title: "Docs" };
 
 export default async function DocsPage() {
   const supabase = await createClient();

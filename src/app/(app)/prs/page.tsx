@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import type { Tables } from "@/lib/supabase/types";
 import { PRsClient } from "./prs-client";
 
-export const metadata: Metadata = { title: "PRs — Progress Hub" };
+export const metadata: Metadata = { title: "PRs" };
 
 export default async function PRsPage() {
   const supabase = await createClient();

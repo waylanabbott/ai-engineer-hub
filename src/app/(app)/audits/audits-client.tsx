@@ -56,6 +56,7 @@ const auditTypeLabels: Record<string, string> = {
 
 export function AuditsClient({ audits }: { audits: Tables<"audits">[] }) {
   const [open, setOpen] = useState(false);
+  const [selfSourced, setSelfSourced] = useState(false);
   const [isPending, startTransition] = useTransition();
 
   const shadow = audits.filter((a) => a.audit_type === "shadow");
@@ -88,7 +89,7 @@ export function AuditsClient({ audits }: { audits: Tables<"audits">[] }) {
             {audits.length} total audits tracked
           </p>
         </div>
-        <Dialog open={open} onOpenChange={setOpen}>
+        <Dialog open={open} onOpenChange={(v) => { setOpen(v); if (!v) setSelfSourced(false); }}>
           <DialogTrigger>
             <Button size="sm">
               <Plus className="mr-2 h-4 w-4" />
@@ -144,7 +145,12 @@ export function AuditsClient({ audits }: { audits: Tables<"audits">[] }) {
                 </Select>
               </div>
               <div className="flex items-center gap-2">
-                <Switch id="is_self_sourced" name="is_self_sourced" value="true" />
+                <Switch
+                  id="is_self_sourced"
+                  checked={selfSourced}
+                  onCheckedChange={setSelfSourced}
+                />
+                <input type="hidden" name="is_self_sourced" value={selfSourced ? "true" : "false"} />
                 <Label htmlFor="is_self_sourced">Self-sourced</Label>
               </div>
               <Button type="submit" className="w-full" disabled={isPending}>

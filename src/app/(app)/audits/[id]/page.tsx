@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { notFound } from "next/navigation";
 import { AuditDetail } from "./audit-detail";
 
-export const metadata: Metadata = { title: "Audit Detail — Progress Hub" };
+export const metadata: Metadata = { title: "Audit Detail" };
 
 export default async function AuditDetailPage({
   params,

@@ -5,7 +5,7 @@ import { TrackProgressCard } from "@/components/dashboard/TrackProgressCard";
 import { UpNextList } from "@/components/dashboard/UpNextList";
 import { LEVEL_TITLES } from "@/lib/utils/constants";
 
-export const metadata: Metadata = { title: "Dashboard — Progress Hub" };
+export const metadata: Metadata = { title: "Dashboard" };
 
 export default async function DashboardPage() {
   const supabase = await createClient();

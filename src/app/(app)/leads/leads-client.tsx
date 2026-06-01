@@ -451,15 +451,15 @@ function TableView({
   }
 
   return (
-    <div className="rounded-md border">
+    <div className="rounded-md border overflow-x-auto">
       <Table>
         <TableHeader>
           <TableRow>
             <TableHead>Name</TableHead>
-            <TableHead>Company</TableHead>
-            <TableHead>Source</TableHead>
+            <TableHead className="hidden sm:table-cell">Company</TableHead>
+            <TableHead className="hidden md:table-cell">Source</TableHead>
             <TableHead>Stage</TableHead>
-            <TableHead>Last Interaction</TableHead>
+            <TableHead className="hidden sm:table-cell">Last Interaction</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -471,9 +471,17 @@ function TableView({
                 className="cursor-pointer"
                 onClick={() => onSelect(lead)}
               >
-                <TableCell className="font-medium">{lead.name}</TableCell>
-                <TableCell>{lead.company ?? "-"}</TableCell>
-                <TableCell>{lead.source ?? "-"}</TableCell>
+                <TableCell>
+                  <div className="font-medium">{lead.name}</div>
+                  <div className="text-xs text-muted-foreground sm:hidden">
+                    {lead.company}
+                    {lastDate && (
+                      <> &middot; {new Date(lastDate).toLocaleDateString()}</>
+                    )}
+                  </div>
+                </TableCell>
+                <TableCell className="hidden sm:table-cell">{lead.company ?? "-"}</TableCell>
+                <TableCell className="hidden md:table-cell">{lead.source ?? "-"}</TableCell>
                 <TableCell>
                   <Badge
                     variant="outline"
@@ -482,7 +490,7 @@ function TableView({
                     {stageConfig[lead.stage]?.label ?? lead.stage}
                   </Badge>
                 </TableCell>
-                <TableCell>
+                <TableCell className="hidden sm:table-cell">
                   {lastDate ? (
                     <span className="flex items-center gap-1 text-xs text-muted-foreground">
                       <Calendar className="h-3 w-3" />
@@ -520,7 +528,7 @@ function KanbanView({
         return (
           <div
             key={stage}
-            className="flex-shrink-0 w-60 rounded-lg border bg-muted/30 p-3"
+            className="flex-shrink-0 w-52 sm:w-60 rounded-lg border bg-muted/30 p-3"
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => {
               const leadId = e.dataTransfer.getData("text/plain");

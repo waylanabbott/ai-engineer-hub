@@ -5,8 +5,11 @@ import { createClient } from "@/lib/supabase/server";
 import { ArrowRight, BookOpen, Hammer, Megaphone, Settings, GraduationCap, ClipboardCheck, FolderKanban } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "David AI — Progress Hub",
-  description: "Track your AI Engineer curriculum from Intern to Senior. Courses, projects, audits, and presentations.",
+  title: {
+    absolute: "David AI — Progress Hub",
+  },
+  description:
+    "Track your AI Engineer curriculum from Intern to Senior. Courses, projects, audits, and presentations.",
 };
 
 export default async function LandingPage() {

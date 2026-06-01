@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import type { Tables } from "@/lib/supabase/types";
 import { PromptsClient } from "./prompts-client";
 
-export const metadata: Metadata = { title: "Prompts — Progress Hub" };
+export const metadata: Metadata = { title: "Prompts" };
 
 export default async function PromptsPage() {
   const supabase = await createClient();

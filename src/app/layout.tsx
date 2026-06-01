@@ -21,8 +21,28 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "David AI — Progress Hub",
-  description: "Track your AI Engineer curriculum progress across Levels 1-3",
+  title: {
+    default: "David AI — Progress Hub",
+    template: "%s — Progress Hub",
+  },
+  description:
+    "Track your AI Engineer curriculum from Intern to Senior. Courses, projects, audits, and presentations.",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://progress.getdavid.ai"
+  ),
+  openGraph: {
+    title: "David AI — Progress Hub",
+    description:
+      "Track your AI Engineer curriculum from Intern to Senior. Courses, projects, audits, and presentations.",
+    type: "website",
+    siteName: "Progress Hub",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
+  other: {
+    "theme-color": "#0f0f12",
+  },
 };
 
 export default function RootLayout({

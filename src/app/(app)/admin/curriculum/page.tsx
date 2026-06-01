@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { AdminCurriculumClient } from "./admin-curriculum-client";
 
-export const metadata: Metadata = { title: "Requirements — Progress Hub" };
+export const metadata: Metadata = { title: "Requirements" };
 
 export default async function AdminCurriculumPage() {
   const supabase = await createClient();

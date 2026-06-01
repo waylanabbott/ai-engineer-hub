@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { notFound } from "next/navigation";
 import { PromptDetail } from "./prompt-detail";
 
-export const metadata: Metadata = { title: "Prompt — Progress Hub" };
+export const metadata: Metadata = { title: "Prompt" };
 
 export default async function PromptDetailPage({
   params,

@@ -9,7 +9,7 @@ import { BottleneckHeatmap } from "@/components/admin/bottleneck-heatmap";
 import { TrackCoverage } from "@/components/admin/track-coverage";
 import { AdminStats } from "@/components/admin/admin-stats";
 
-export const metadata: Metadata = { title: "Team Overview — Progress Hub" };
+export const metadata: Metadata = { title: "Team Overview" };
 
 export default async function AdminPage() {
   const supabase = await createClient();

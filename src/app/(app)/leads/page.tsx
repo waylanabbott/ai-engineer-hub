@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { LeadsClient } from "./leads-client";
 import type { Tables } from "@/lib/supabase/types";
 
-export const metadata: Metadata = { title: "Leads — Progress Hub" };
+export const metadata: Metadata = { title: "Leads" };
 
 export default async function LeadsPage() {
   const supabase = await createClient();

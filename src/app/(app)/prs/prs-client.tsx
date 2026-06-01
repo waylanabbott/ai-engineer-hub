@@ -159,24 +159,30 @@ export function PRsClient({ prs }: { prs: Tables<"open_claw_prs">[] }) {
           </p>
         </div>
       ) : (
-        <div className="rounded-md border">
+        <div className="rounded-md border overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
                 <TableHead>Repo</TableHead>
-                <TableHead>Title</TableHead>
+                <TableHead className="hidden sm:table-cell">Title</TableHead>
                 <TableHead>PR Link</TableHead>
-                <TableHead>Merged</TableHead>
+                <TableHead className="hidden sm:table-cell">Merged</TableHead>
                 <TableHead className="w-10" />
               </TableRow>
             </TableHeader>
             <TableBody>
               {prs.map((pr) => (
                 <TableRow key={pr.id}>
-                  <TableCell className="font-medium">
-                    {pr.repo ?? "-"}
+                  <TableCell>
+                    <div className="font-medium">{pr.repo ?? "-"}</div>
+                    <div className="text-xs text-muted-foreground sm:hidden">
+                      {pr.title ?? ""}
+                      {pr.merged_at && (
+                        <> &middot; {new Date(pr.merged_at).toLocaleDateString()}</>
+                      )}
+                    </div>
                   </TableCell>
-                  <TableCell>{pr.title ?? "-"}</TableCell>
+                  <TableCell className="hidden sm:table-cell">{pr.title ?? "-"}</TableCell>
                   <TableCell>
                     <a
                       href={pr.pr_url}
@@ -188,7 +194,7 @@ export function PRsClient({ prs }: { prs: Tables<"open_claw_prs">[] }) {
                       <ExternalLink className="h-3 w-3" />
                     </a>
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="hidden sm:table-cell">
                     {pr.merged_at
                       ? new Date(pr.merged_at).toLocaleDateString()
                       : "-"}

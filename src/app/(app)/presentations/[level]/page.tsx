@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { PresentationPrep } from "./presentation-prep";
 
-export const metadata: Metadata = { title: "Presentation Prep — Progress Hub" };
+export const metadata: Metadata = { title: "Presentation Prep" };
 
 export default async function PresentationLevelPage({
   params,

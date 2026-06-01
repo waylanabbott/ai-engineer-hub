@@ -8,7 +8,7 @@ import { LevelBadge } from "@/components/shared/LevelBadge";
 import { Presentation, ArrowRight, Lock } from "lucide-react";
 import { LEVEL_TITLES } from "@/lib/utils/constants";
 
-export const metadata: Metadata = { title: "Presentations — Progress Hub" };
+export const metadata: Metadata = { title: "Presentations" };
 
 const statusLabel: Record<string, string> = {
   not_started: "Not Started",

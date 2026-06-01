@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { notFound } from "next/navigation";
 import { RequirementDetail } from "./requirement-detail";
 
-export const metadata: Metadata = { title: "Requirement — Progress Hub" };
+export const metadata: Metadata = { title: "Requirement" };
 
 export default async function RequirementDetailPage({
   params,
