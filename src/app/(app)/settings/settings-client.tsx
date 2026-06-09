@@ -17,7 +17,10 @@ import {
   Eye,
   EyeOff,
   ShieldCheck,
+  RefreshCw,
+  Unlink,
 } from "lucide-react";
+import { GitHubIcon } from "@/components/icons/GitHubIcon";
 import { toast } from "sonner";
 import type { Tables } from "@/lib/supabase/types";
 
@@ -44,17 +47,31 @@ function evaluatePassword(pw: string): PasswordStrength {
   return { score, label: "Very strong", color: "bg-green-500", checks };
 }
 
+type GitHubConnection = {
+  github_username: string;
+  avatar_url: string | null;
+  connected_at: string;
+  last_synced_at: string | null;
+} | null;
+
 export function SettingsClient({
   profile,
   email,
+  githubConnection,
+  githubRepoCount,
 }: {
   profile: Tables<"profiles">;
   email: string;
+  githubConnection: GitHubConnection;
+  githubRepoCount: number;
 }) {
   const [displayName, setDisplayName] = useState(profile.display_name ?? "");
   const [avatarUrl, setAvatarUrl] = useState(profile.avatar_url ?? "");
   const [uploading, setUploading] = useState(false);
   const [profilePending, startProfileTransition] = useTransition();
+
+  const [syncing, setSyncing] = useState(false);
+  const [disconnecting, setDisconnecting] = useState(false);
 
   const [currentPw, setCurrentPw] = useState("");
   const [newPw, setNewPw] = useState("");
@@ -225,6 +242,107 @@ export function SettingsClient({
               "Save profile"
             )}
           </Button>
+        </CardContent>
+      </Card>
+
+      {/* GitHub Section */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-base">
+            <GitHubIcon className="h-4 w-4" />
+            GitHub
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          {githubConnection ? (
+            <div className="space-y-4">
+              <div className="flex items-center gap-4">
+                {githubConnection.avatar_url && (
+                  <img
+                    src={githubConnection.avatar_url}
+                    alt=""
+                    className="h-10 w-10 rounded-full"
+                  />
+                )}
+                <div className="flex-1">
+                  <p className="text-sm font-medium">
+                    @{githubConnection.github_username}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    {githubRepoCount} repos synced
+                    {githubConnection.last_synced_at && (
+                      <> &middot; Last synced {new Date(githubConnection.last_synced_at).toLocaleDateString()}</>
+                    )}
+                  </p>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  disabled={syncing}
+                  onClick={async () => {
+                    setSyncing(true);
+                    try {
+                      const res = await fetch("/api/github/sync", { method: "POST" });
+                      if (!res.ok) throw new Error("Sync failed");
+                      const data = await res.json();
+                      toast.success(`Synced ${data.synced} repos`);
+                      window.location.reload();
+                    } catch {
+                      toast.error("Sync failed");
+                    } finally {
+                      setSyncing(false);
+                    }
+                  }}
+                >
+                  {syncing ? (
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  ) : (
+                    <RefreshCw className="mr-2 h-4 w-4" />
+                  )}
+                  {syncing ? "Syncing..." : "Sync now"}
+                </Button>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  className="text-destructive hover:text-destructive"
+                  disabled={disconnecting}
+                  onClick={async () => {
+                    if (!confirm("Disconnect GitHub? This removes all synced repos and matches.")) return;
+                    setDisconnecting(true);
+                    try {
+                      await fetch("/api/github/disconnect", { method: "POST" });
+                      toast.success("GitHub disconnected");
+                      window.location.reload();
+                    } catch {
+                      toast.error("Failed to disconnect");
+                    } finally {
+                      setDisconnecting(false);
+                    }
+                  }}
+                >
+                  <Unlink className="mr-2 h-4 w-4" />
+                  Disconnect
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              <p className="text-sm text-muted-foreground">
+                Connect your GitHub to automatically import projects and match them against curriculum requirements.
+              </p>
+              <Button
+                size="sm"
+                onClick={() => {
+                  window.location.href = "/api/github/connect";
+                }}
+              >
+                <GitHubIcon className="mr-2 h-4 w-4" />
+                Connect GitHub
+              </Button>
+            </div>
+          )}
         </CardContent>
       </Card>
 

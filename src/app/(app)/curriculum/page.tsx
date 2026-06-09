@@ -11,7 +11,7 @@ export default async function CurriculumPage() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const [reqResult, subResult] = await Promise.all([
+  const [reqResult, subResult, matchResult] = await Promise.all([
     supabase
       .from("requirements")
       .select("*")
@@ -25,6 +25,15 @@ export default async function CurriculumPage() {
           .eq("user_id", user.id)
           .eq("is_current", true)
       : Promise.resolve({ data: [] as Tables<"submissions">[] }),
+    user
+      ? supabase
+          .from("github_requirement_matches")
+          .select("requirement_id, confidence, reasoning, status, github_repos(name, full_name, html_url)")
+          .eq("user_id", user.id)
+          .neq("status", "dismissed")
+          .gte("confidence", 0.4)
+          .order("confidence", { ascending: false })
+      : Promise.resolve({ data: [] }),
   ]);
 
   const requirements: Tables<"requirements">[] = reqResult.data ?? [];
@@ -34,9 +43,34 @@ export default async function CurriculumPage() {
     submissions.map((s) => [s.requirement_id, s])
   );
 
+  type MatchInfo = {
+    confidence: number;
+    reasoning: string | null;
+    status: string;
+    repo_name: string;
+    repo_full_name: string;
+    repo_url: string;
+  };
+
+  const matchMap = new Map<string, MatchInfo>();
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  for (const m of (matchResult.data ?? []) as any[]) {
+    if (!matchMap.has(m.requirement_id)) {
+      matchMap.set(m.requirement_id, {
+        confidence: m.confidence,
+        reasoning: m.reasoning,
+        status: m.status,
+        repo_name: m.github_repos?.name ?? "",
+        repo_full_name: m.github_repos?.full_name ?? "",
+        repo_url: m.github_repos?.html_url ?? "",
+      });
+    }
+  }
+
   const enriched = requirements.map((r) => ({
     ...r,
     status: submissionMap.get(r.id)?.status ?? "todo",
+    githubMatch: matchMap.get(r.id) ?? null,
   }));
 
   const categories = [...new Set(requirements.map((r) => r.category))].sort();

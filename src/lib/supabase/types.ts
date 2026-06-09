@@ -522,6 +522,144 @@ export type Database = {
         }
         Relationships: []
       }
+      github_connections: {
+        Row: {
+          id: string
+          user_id: string
+          github_user_id: number
+          github_username: string
+          access_token: string
+          avatar_url: string | null
+          connected_at: string
+          last_synced_at: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          github_user_id: number
+          github_username: string
+          access_token: string
+          avatar_url?: string | null
+          connected_at?: string
+          last_synced_at?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          github_user_id?: number
+          github_username?: string
+          access_token?: string
+          avatar_url?: string | null
+          connected_at?: string
+          last_synced_at?: string | null
+          created_at?: string
+        }
+        Relationships: []
+      }
+      github_repos: {
+        Row: {
+          id: string
+          user_id: string
+          github_repo_id: number
+          name: string
+          full_name: string
+          description: string | null
+          html_url: string
+          homepage: string | null
+          language: string | null
+          languages: Json
+          topics: string[]
+          is_fork: boolean
+          stargazers_count: number
+          pushed_at: string | null
+          readme_excerpt: string | null
+          ai_summary: string | null
+          ai_technologies: string[]
+          ai_analyzed_at: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          github_repo_id: number
+          name: string
+          full_name: string
+          description?: string | null
+          html_url: string
+          homepage?: string | null
+          language?: string | null
+          languages?: Json
+          topics?: string[]
+          is_fork?: boolean
+          stargazers_count?: number
+          pushed_at?: string | null
+          readme_excerpt?: string | null
+          ai_summary?: string | null
+          ai_technologies?: string[]
+          ai_analyzed_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          github_repo_id?: number
+          name?: string
+          full_name?: string
+          description?: string | null
+          html_url?: string
+          homepage?: string | null
+          language?: string | null
+          languages?: Json
+          topics?: string[]
+          is_fork?: boolean
+          stargazers_count?: number
+          pushed_at?: string | null
+          readme_excerpt?: string | null
+          ai_summary?: string | null
+          ai_technologies?: string[]
+          ai_analyzed_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      github_requirement_matches: {
+        Row: {
+          id: string
+          user_id: string
+          github_repo_id: string
+          requirement_id: string
+          confidence: number
+          reasoning: string | null
+          status: string
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          github_repo_id: string
+          requirement_id: string
+          confidence: number
+          reasoning?: string | null
+          status?: string
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          github_repo_id?: string
+          requirement_id?: string
+          confidence?: number
+          reasoning?: string | null
+          status?: string
+          created_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

@@ -17,7 +17,7 @@ export async function updateSubmissionStatus(
   if (!user) throw new Error("Unauthorized");
 
   const parsedStatus = statusSchema.parse(status);
-  const reqId = z.string().uuid().parse(requirementId);
+  const reqId = z.string().min(1).parse(requirementId);
 
   const now = new Date().toISOString();
 
@@ -46,7 +46,7 @@ export async function submitProof(formData: FormData) {
   } = await supabase.auth.getUser();
   if (!user) throw new Error("Unauthorized");
 
-  const requirementId = z.string().uuid().parse(formData.get("requirementId"));
+  const requirementId = z.string().min(1).parse(formData.get("requirementId"));
   const proofUrl = z.string().url().optional().parse(formData.get("proofUrl") || undefined);
   const proofNotes = z.string().max(2000).optional().parse(formData.get("proofNotes") || undefined);
   const status = statusSchema.parse(formData.get("status") || "submitted");

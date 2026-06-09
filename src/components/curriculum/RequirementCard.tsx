@@ -5,9 +5,25 @@ import { StatusBadge } from "@/components/shared/StatusBadge";
 import { LevelBadge } from "@/components/shared/LevelBadge";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, CheckCircle2, ChevronRight } from "lucide-react";
+import { GitHubIcon } from "@/components/icons/GitHubIcon";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { quickMarkComplete } from "@/lib/actions/curriculum";
 import { TRACK_BORDER_COLORS, LEVEL_TITLES } from "@/lib/utils/constants";
 import { useTransition } from "react";
+
+export type GitHubMatchInfo = {
+  confidence: number;
+  reasoning: string | null;
+  status: string;
+  repo_name: string;
+  repo_full_name: string;
+  repo_url: string;
+} | null;
 
 export type RequirementWithStatus = {
   id: string;
@@ -22,6 +38,7 @@ export type RequirementWithStatus = {
   target_count: number | null;
   display_order: number;
   status: string;
+  githubMatch?: GitHubMatchInfo;
 };
 
 const TRACK_LABELS: Record<string, string> = {
@@ -65,6 +82,32 @@ export function RequirementCard({ req }: { req: RequirementWithStatus }) {
             <p className="text-xs text-muted-foreground/80 line-clamp-2 leading-relaxed mt-1">
               {req.description}
             </p>
+          )}
+          {req.githubMatch && req.status !== "approved" && (
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <a
+                      href={req.githubMatch.repo_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-green-500/10 px-2 py-1 text-[11px] font-medium text-green-600 hover:bg-green-500/20 transition-colors"
+                    />
+                  }
+                >
+                  <GitHubIcon className="h-3 w-3" />
+                  Matched: {req.githubMatch.repo_name}
+                  <span className="opacity-60">
+                    ({Math.round(req.githubMatch.confidence * 100)}%)
+                  </span>
+                </TooltipTrigger>
+                <TooltipContent side="bottom" className="max-w-xs">
+                  <p className="text-xs">{req.githubMatch.reasoning}</p>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
           )}
         </div>
         <div className="flex items-center gap-2 shrink-0 pt-4">

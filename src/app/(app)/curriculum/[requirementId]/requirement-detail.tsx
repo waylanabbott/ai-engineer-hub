@@ -279,6 +279,7 @@ export function RequirementDetail({
             proofType={requirement.proof_type}
             currentProofUrl={submission?.proof_url}
             currentProofNotes={submission?.proof_notes}
+            currentStatus={currentStatus}
           />
         </CardContent>
       </Card>

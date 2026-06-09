@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { LevelProgressCard } from "@/components/dashboard/LevelProgressCard";
 import { TrackProgressCard } from "@/components/dashboard/TrackProgressCard";
 import { UpNextList } from "@/components/dashboard/UpNextList";
+import { GitHubBanner } from "@/components/dashboard/GitHubBanner";
 import { LEVEL_TITLES } from "@/lib/utils/constants";
 
 export const metadata: Metadata = { title: "Dashboard" };
@@ -12,6 +14,14 @@ export default async function DashboardPage() {
   const {
     data: { user },
   } = await supabase.auth.getUser();
+
+  const { data: githubConnection } = user
+    ? await supabase
+        .from("github_connections")
+        .select("id")
+        .eq("user_id", user.id)
+        .single()
+    : { data: null };
 
   const [reqResult, subResult] = await Promise.all([
     supabase
@@ -92,6 +102,8 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-8">
+      {!githubConnection && <GitHubBanner />}
+
       <div className="glass-card rounded-2xl p-6">
         <div className="flex items-end justify-between mb-4">
           <div>

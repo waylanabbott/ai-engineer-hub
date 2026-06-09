@@ -17,7 +17,10 @@ import {
   Brain,
   Cloud,
   Users,
+  Star,
 } from "lucide-react";
+import { GitHubIcon } from "@/components/icons/GitHubIcon";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -70,10 +73,27 @@ const CRITERIA = [
   { key: "is_client_facing" as const, label: "Client-facing", icon: Users },
 ];
 
+type GitHubRepo = {
+  id: string;
+  name: string;
+  full_name: string;
+  description: string | null;
+  html_url: string;
+  homepage: string | null;
+  language: string | null;
+  topics: string[];
+  stargazers_count: number;
+  pushed_at: string | null;
+  ai_summary: string | null;
+  ai_technologies: string[];
+};
+
 export function ProjectsClient({
   projects,
+  githubRepos = [],
 }: {
   projects: Tables<"projects">[];
+  githubRepos?: GitHubRepo[];
 }) {
   const [open, setOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
@@ -229,20 +249,114 @@ export function ProjectsClient({
         </Dialog>
       </div>
 
-      {projects.length === 0 ? (
-        <div className="rounded-lg border border-dashed p-8 text-center">
-          <p className="text-sm text-muted-foreground">
-            No projects yet. Add your first project to start tracking.
-          </p>
-        </div>
-      ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
-        </div>
-      )}
+      <Tabs defaultValue="manual">
+        <TabsList>
+          <TabsTrigger value="manual">Manual ({projects.length})</TabsTrigger>
+          {githubRepos.length > 0 && (
+            <TabsTrigger value="github">
+              <GitHubIcon className="mr-1.5 h-3.5 w-3.5" />
+              GitHub ({githubRepos.length})
+            </TabsTrigger>
+          )}
+        </TabsList>
+
+        <TabsContent value="manual" className="mt-4">
+          {projects.length === 0 ? (
+            <div className="rounded-lg border border-dashed p-8 text-center">
+              <p className="text-sm text-muted-foreground">
+                No projects yet. Add your first project to start tracking.
+              </p>
+            </div>
+          ) : (
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {projects.map((project) => (
+                <ProjectCard key={project.id} project={project} />
+              ))}
+            </div>
+          )}
+        </TabsContent>
+
+        {githubRepos.length > 0 && (
+          <TabsContent value="github" className="mt-4">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {githubRepos.map((repo) => (
+                <GitHubRepoCard key={repo.id} repo={repo} />
+              ))}
+            </div>
+          </TabsContent>
+        )}
+      </Tabs>
     </div>
+  );
+}
+
+function GitHubRepoCard({ repo }: { repo: GitHubRepo }) {
+  return (
+    <a href={repo.html_url} target="_blank" rel="noopener noreferrer">
+      <Card className="h-full transition-colors hover:bg-accent/50">
+        <CardHeader className="pb-3">
+          <div className="flex items-start justify-between gap-2">
+            <CardTitle className="text-sm font-semibold leading-tight flex items-center gap-2">
+              <GitHubIcon className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
+              {repo.name}
+            </CardTitle>
+            {repo.language && (
+              <span className="shrink-0 rounded-md bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
+                {repo.language}
+              </span>
+            )}
+          </div>
+          <p className="text-xs text-muted-foreground line-clamp-2">
+            {repo.ai_summary || repo.description || "No description"}
+          </p>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          <div className="flex items-center gap-3">
+            {repo.homepage && (
+              <span className="inline-flex items-center gap-1 text-xs text-david-red">
+                <ExternalLink className="h-3 w-3" />
+                Live
+              </span>
+            )}
+            {repo.stargazers_count > 0 && (
+              <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+                <Star className="h-3 w-3" />
+                {repo.stargazers_count}
+              </span>
+            )}
+            {repo.pushed_at && (
+              <span className="text-xs text-muted-foreground">
+                Updated {new Date(repo.pushed_at).toLocaleDateString()}
+              </span>
+            )}
+          </div>
+          {repo.ai_technologies.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {repo.ai_technologies.slice(0, 6).map((tech) => (
+                <span
+                  key={tech}
+                  className="inline-flex items-center rounded-md bg-david-red/10 px-1.5 py-0.5 text-[10px] font-medium text-david-red"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          )}
+          {repo.topics.length > 0 && repo.ai_technologies.length === 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {repo.topics.slice(0, 6).map((topic) => (
+                <span
+                  key={topic}
+                  className="inline-flex items-center rounded-md bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground"
+                >
+                  {topic}
+                </span>
+              ))}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </a>
   );
 }
 

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { submitProof } from "@/lib/actions/curriculum";
+import { submitProof, updateSubmissionStatus } from "@/lib/actions/curriculum";
 import { Upload, Loader2, FileCheck } from "lucide-react";
 import { toast } from "sonner";
 
@@ -14,11 +14,13 @@ export function ProofUploader({
   proofType,
   currentProofUrl,
   currentProofNotes,
+  currentStatus,
 }: {
   requirementId: string;
   proofType: string;
   currentProofUrl?: string | null;
   currentProofNotes?: string | null;
+  currentStatus?: string;
 }) {
   const [proofUrl, setProofUrl] = useState(currentProofUrl ?? "");
   const [proofNotes, setProofNotes] = useState(currentProofNotes ?? "");
@@ -45,6 +47,9 @@ export function ProofUploader({
       const { publicUrl } = await res.json();
       setProofUrl(publicUrl);
       toast.success(`Uploaded ${file.name}`);
+      if (currentStatus === "todo") {
+        await updateSubmissionStatus(requirementId, "in_progress");
+      }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Upload failed");
     } finally {
