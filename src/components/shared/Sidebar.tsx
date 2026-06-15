@@ -21,6 +21,7 @@ import {
   Menu,
   Settings,
   ListChecks,
+  UserPlus,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -49,6 +50,7 @@ const engineerNav: NavItem[] = [
 const adminNav: NavItem[] = [
   { href: "/admin", label: "Team Overview", icon: Users },
   { href: "/admin/curriculum", label: "Requirements", icon: ListChecks },
+  { href: "/admin/invites", label: "Invites", icon: UserPlus },
 ];
 
 function NavContent({ onNavigate }: { onNavigate?: () => void }) {

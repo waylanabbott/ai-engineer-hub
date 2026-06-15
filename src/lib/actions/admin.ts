@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { createNotification } from "./notifications";
 
 async function requireAdmin() {
   const supabase = await createClient();
@@ -24,6 +25,18 @@ async function requireAdmin() {
   return { supabase, user };
 }
 
+async function getRequirementTitle(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  requirementId: string
+): Promise<string> {
+  const { data } = await supabase
+    .from("requirements")
+    .select("title")
+    .eq("id", requirementId)
+    .single();
+  return data?.title ?? "a requirement";
+}
+
 export async function adminApproveSubmission(
   userId: string,
   requirementId: string,
@@ -44,6 +57,18 @@ export async function adminApproveSubmission(
     .eq("is_current", true);
 
   if (error) throw new Error(error.message);
+
+  // Send notification to the engineer
+  const title = await getRequirementTitle(supabase, requirementId);
+  await createNotification(
+    userId,
+    "submission_approved",
+    "Submission Approved",
+    `Your submission for "${title}" has been approved.`,
+    `/curriculum`
+  ).catch(() => {
+    // Don't fail the approve action if notification fails
+  });
 
   revalidatePath("/admin");
   revalidatePath(`/admin/${userId}`);
@@ -86,6 +111,18 @@ export async function adminRejectSubmission(
     .eq("is_current", true);
 
   if (error) throw new Error(error.message);
+
+  // Send notification to the engineer
+  const title = await getRequirementTitle(supabase, requirementId);
+  await createNotification(
+    userId,
+    "submission_rejected",
+    "Revision Requested",
+    `Your submission for "${title}" needs revision: ${notes}`,
+    `/curriculum`
+  ).catch(() => {
+    // Don't fail the reject action if notification fails
+  });
 
   revalidatePath("/admin");
   revalidatePath(`/admin/${userId}`);

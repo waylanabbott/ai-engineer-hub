@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { CurriculumClient } from "./curriculum-client";
+import { autoVerifyPromptRequirements } from "@/lib/actions/curriculum";
 import type { Tables } from "@/lib/supabase/types";
 
 export const metadata: Metadata = { title: "Curriculum" };
@@ -10,6 +11,8 @@ export default async function CurriculumPage() {
   const {
     data: { user },
   } = await supabase.auth.getUser();
+
+  await autoVerifyPromptRequirements();
 
   const [reqResult, subResult, matchResult] = await Promise.all([
     supabase

@@ -12,6 +12,8 @@ import {
   XCircle,
   ExternalLink,
   Filter,
+  Sparkles,
+  Loader2,
 } from "lucide-react";
 import { adminApproveSubmission, adminRejectSubmission } from "@/lib/actions/admin";
 import { toast } from "sonner";
@@ -43,6 +45,35 @@ export function AdminEngineerView({
   const [rejectingId, setRejectingId] = useState<string | null>(null);
   const [rejectNotes, setRejectNotes] = useState("");
   const [isPending, startTransition] = useTransition();
+  const [aiReviews, setAiReviews] = useState<
+    Record<string, { score: number; verdict: string; summary: string; gaps: string[] }>
+  >({});
+  const [aiLoading, setAiLoading] = useState<string | null>(null);
+
+  async function handleAiReview(req: typeof enriched[number]) {
+    if (!req.submission) return;
+    setAiLoading(req.id);
+    try {
+      const res = await fetch("/api/ai/review-submission", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          requirementTitle: req.title,
+          requirementDescription: req.description ?? "",
+          acceptanceCriteria: req.acceptance_criteria ?? "",
+          proofNotes: req.submission.proof_notes,
+          proofUrl: req.submission.proof_url,
+        }),
+      });
+      if (!res.ok) throw new Error("AI review failed");
+      const data = await res.json();
+      setAiReviews((prev) => ({ ...prev, [req.id]: data }));
+    } catch {
+      toast.error("AI review failed");
+    } finally {
+      setAiLoading(null);
+    }
+  }
 
   const subMap = new Map(submissions.map((s) => [s.requirement_id, s]));
 
@@ -253,10 +284,14 @@ export function AdminEngineerView({
                     </div>
                   )}
                   {req.submission.proof_notes && (
-                    <p className="text-xs text-muted-foreground">
-                      <span className="font-medium">Notes:</span>{" "}
-                      {req.submission.proof_notes}
-                    </p>
+                    <div className="text-xs text-muted-foreground space-y-3">
+                      <span className="font-medium">Notes:</span>
+                      {req.submission.proof_notes.split("\n\n").map((block: string, i: number) => (
+                        <div key={i} className="rounded-md bg-muted/40 px-3 py-2 whitespace-pre-wrap">
+                          {block.trim()}
+                        </div>
+                      ))}
+                    </div>
                   )}
                   {req.submission.submitted_at && (
                     <p className="text-[10px] text-muted-foreground/60">
@@ -271,6 +306,51 @@ export function AdminEngineerView({
                       <span className="font-medium">Review note:</span>{" "}
                       {req.submission.review_notes}
                     </p>
+                  )}
+                </div>
+              )}
+
+              {/* AI Review */}
+              {req.status === "submitted" && req.submission && (
+                <div className="space-y-2">
+                  {aiReviews[req.id] ? (
+                    <div className={`rounded-lg p-3 text-xs space-y-1.5 ${
+                      aiReviews[req.id].verdict === "approve"
+                        ? "bg-green-950/30 border border-green-800/30"
+                        : aiReviews[req.id].verdict === "reject"
+                          ? "bg-red-950/30 border border-red-800/30"
+                          : "bg-amber-950/30 border border-amber-800/30"
+                    }`}>
+                      <div className="flex items-center gap-2">
+                        <Sparkles className="h-3.5 w-3.5 text-david-red" />
+                        <span className="font-medium">
+                          AI: {aiReviews[req.id].score}/10 — {aiReviews[req.id].verdict.replace("_", " ")}
+                        </span>
+                      </div>
+                      <p className="text-muted-foreground">{aiReviews[req.id].summary}</p>
+                      {aiReviews[req.id].gaps.length > 0 && (
+                        <ul className="text-muted-foreground/80 space-y-0.5 pl-4">
+                          {aiReviews[req.id].gaps.map((g, i) => (
+                            <li key={i} className="list-disc">{g}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  ) : (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => handleAiReview(req)}
+                      disabled={aiLoading === req.id}
+                      className="gap-1.5 text-xs"
+                    >
+                      {aiLoading === req.id ? (
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      ) : (
+                        <Sparkles className="h-3.5 w-3.5" />
+                      )}
+                      {aiLoading === req.id ? "Reviewing..." : "AI Review"}
+                    </Button>
                   )}
                 </div>
               )}

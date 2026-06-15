@@ -627,6 +627,72 @@ export type Database = {
         }
         Relationships: []
       }
+      invites: {
+        Row: {
+          id: string
+          email: string
+          invited_by: string | null
+          role: string
+          token: string
+          used: boolean
+          expires_at: string
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          email: string
+          invited_by?: string | null
+          role?: string
+          token: string
+          used?: boolean
+          expires_at?: string
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          email?: string
+          invited_by?: string | null
+          role?: string
+          token?: string
+          used?: boolean
+          expires_at?: string
+          created_at?: string
+        }
+        Relationships: []
+      }
+      notifications: {
+        Row: {
+          id: string
+          user_id: string
+          type: string
+          title: string
+          message: string
+          link: string | null
+          read: boolean
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          type: string
+          title: string
+          message: string
+          link?: string | null
+          read?: boolean
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          type?: string
+          title?: string
+          message?: string
+          link?: string | null
+          read?: boolean
+          created_at?: string
+        }
+        Relationships: []
+      }
       github_requirement_matches: {
         Row: {
           id: string

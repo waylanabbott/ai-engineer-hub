@@ -5,6 +5,8 @@ import { LevelProgressCard } from "@/components/dashboard/LevelProgressCard";
 import { TrackProgressCard } from "@/components/dashboard/TrackProgressCard";
 import { UpNextList } from "@/components/dashboard/UpNextList";
 import { GitHubBanner } from "@/components/dashboard/GitHubBanner";
+import { ActivityChart } from "@/components/dashboard/ActivityChart";
+import { autoVerifyPromptRequirements } from "@/lib/actions/curriculum";
 import { LEVEL_TITLES } from "@/lib/utils/constants";
 
 export const metadata: Metadata = { title: "Dashboard" };
@@ -14,6 +16,8 @@ export default async function DashboardPage() {
   const {
     data: { user },
   } = await supabase.auth.getUser();
+
+  await autoVerifyPromptRequirements();
 
   const { data: githubConnection } = user
     ? await supabase
@@ -100,6 +104,39 @@ export default async function DashboardPage() {
     })
     .slice(0, 5);
 
+  const eightWeeksAgo = new Date();
+  eightWeeksAgo.setDate(eightWeeksAgo.getDate() - 56);
+  const { data: activityData } = user
+    ? await supabase
+        .from("submissions")
+        .select("submitted_at, status")
+        .eq("user_id", user.id)
+        .eq("is_current", true)
+        .not("submitted_at", "is", null)
+        .gte("submitted_at", eightWeeksAgo.toISOString())
+    : { data: [] as { submitted_at: string; status: string }[] };
+
+  const weeklyData = Array(8).fill(0);
+  const now = Date.now();
+  for (const s of activityData ?? []) {
+    if (!s.submitted_at) continue;
+    const weeksAgo = Math.floor(
+      (now - new Date(s.submitted_at).getTime()) / (7 * 24 * 60 * 60 * 1000)
+    );
+    const idx = 7 - Math.min(weeksAgo, 7);
+    weeklyData[idx]++;
+  }
+
+  let streak = 0;
+  for (let i = weeklyData.length - 1; i >= 0; i--) {
+    if (weeklyData[i] > 0) streak++;
+    else break;
+  }
+
+  const totalSubmitted = submissions.filter(
+    (s) => s.status === "submitted"
+  ).length;
+
   return (
     <div className="space-y-8">
       {!githubConnection && <GitHubBanner />}
@@ -127,9 +164,17 @@ export default async function DashboardPage() {
               </p>
             ) : null}
           </div>
-          <p className="text-xs text-muted-foreground tabular-nums">
-            {totalDone} / {totalReqs} requirements
-          </p>
+          <div className="flex items-center gap-3">
+            <p className="text-xs text-muted-foreground tabular-nums">
+              {totalDone} / {totalReqs} requirements
+            </p>
+            <Link
+              href="/report"
+              className="text-xs text-david-red hover:underline"
+            >
+              View report
+            </Link>
+          </div>
         </div>
         <div className="h-2.5 w-full rounded-full bg-muted/50 overflow-hidden">
           <div
@@ -138,6 +183,13 @@ export default async function DashboardPage() {
           />
         </div>
       </div>
+
+      <ActivityChart
+        weeklyData={weeklyData}
+        streak={streak}
+        totalApproved={totalDone}
+        totalSubmitted={totalSubmitted}
+      />
 
       <section>
         <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-4">

@@ -1,5 +1,6 @@
 import { Sidebar, MobileSidebar } from "@/components/shared/Sidebar";
 import { AdminToggle } from "@/components/shared/AdminToggle";
+import { NotificationBell } from "@/components/shared/NotificationBell";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -12,7 +13,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             <MobileSidebar />
             <span className="text-sm font-semibold tracking-tight font-heading">Progress Hub</span>
           </div>
-          <div className="ml-auto">
+          <div className="ml-auto flex items-center gap-3">
+            <NotificationBell />
             <AdminToggle />
           </div>
         </header>
