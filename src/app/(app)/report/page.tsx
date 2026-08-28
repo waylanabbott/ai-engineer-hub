@@ -165,7 +165,7 @@ export default async function ReportPage() {
                   </span>
                   <div className="flex-1 h-2 rounded-full bg-muted/50 overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-david-red transition-all"
+                      className="h-full rounded-full bg-primary transition-all"
                       style={{ width: `${s.pct}%` }}
                     />
                   </div>
@@ -194,7 +194,7 @@ export default async function ReportPage() {
                   </div>
                   <div className="h-1.5 rounded-full bg-muted/50 overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-david-red"
+                      className="h-full rounded-full bg-primary"
                       style={{ width: `${s.pct}%` }}
                     />
                   </div>

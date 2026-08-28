@@ -161,7 +161,7 @@ export function AdminEngineerView({
         </div>
         <div className="mt-4 h-2.5 w-full rounded-full bg-muted/50 overflow-hidden">
           <div
-            className="h-full rounded-full bg-david-red transition-all duration-500"
+            className="h-full rounded-full bg-primary animate-progress"
             style={{ width: `${pct}%` }}
           />
         </div>

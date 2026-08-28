@@ -180,7 +180,7 @@ export default async function DashboardPage() {
         </div>
         <div className="h-2.5 w-full rounded-full bg-muted/50 overflow-hidden">
           <div
-            className="h-full rounded-full bg-david-red animate-progress"
+            className="h-full rounded-full bg-primary animate-progress"
             style={{ width: `${overallPct}%` }}
           />
         </div>
