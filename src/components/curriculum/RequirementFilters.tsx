@@ -29,10 +29,10 @@ const levelChips = [
 ];
 
 const trackChips = [
-  { value: "learn", label: "Learn", color: "bg-track-learn/10 text-track-learn border-track-learn/30" },
-  { value: "build", label: "Build", color: "bg-track-build/10 text-track-build border-track-build/30" },
-  { value: "deliver", label: "Deliver", color: "bg-track-deliver/10 text-track-deliver border-track-deliver/30" },
-  { value: "operate", label: "Operate", color: "bg-track-operate/10 text-track-operate border-track-operate/30" },
+  { value: "learn", label: "Learn", dot: "bg-track-learn", color: "bg-track-learn/10 text-track-learn border-track-learn/30" },
+  { value: "build", label: "Build", dot: "bg-track-build", color: "bg-track-build/10 text-track-build border-track-build/30" },
+  { value: "deliver", label: "Deliver", dot: "bg-track-deliver", color: "bg-track-deliver/10 text-track-deliver border-track-deliver/30" },
+  { value: "operate", label: "Operate", dot: "bg-track-operate", color: "bg-track-operate/10 text-track-operate border-track-operate/30" },
 ];
 
 const statusOptions = [
@@ -113,7 +113,7 @@ export function RequirementFilters({
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
-              <span className={cn("h-2 w-2 rounded-full", `bg-track-${chip.value}`)} />
+              <span className={cn("h-2 w-2 rounded-full", chip.dot)} />
               {chip.label}
             </button>
           ))}

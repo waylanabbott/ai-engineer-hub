@@ -8,12 +8,12 @@ export function ActivityChart({
   totalApproved,
   totalSubmitted,
 }: {
-  weeklyData: number[];
+  weeklyData: { approved: number; submitted: number }[];
   streak: number;
   totalApproved: number;
   totalSubmitted: number;
 }) {
-  const max = Math.max(...weeklyData, 1);
+  const max = Math.max(...weeklyData.map((w) => w.approved + w.submitted), 1);
 
   return (
     <div className="glass-card rounded-2xl p-6 space-y-4">
@@ -46,21 +46,33 @@ export function ActivityChart({
       </div>
 
       <div className="flex items-end gap-1.5 h-24">
-        {weeklyData.map((count, i) => {
-          const height = max > 0 ? (count / max) * 100 : 0;
+        {weeklyData.map((week, i) => {
+          const total = week.approved + week.submitted;
+          const height = max > 0 ? (total / max) * 100 : 0;
+          const approvedPct = total > 0 ? (week.approved / total) * 100 : 0;
+          const isCurrent = i === weeklyData.length - 1;
           return (
             <div key={i} className="flex flex-1 flex-col items-center gap-1">
               <div className="w-full flex items-end justify-center" style={{ height: "80px" }}>
                 <div
-                  className={`w-full max-w-[32px] rounded-t-md transition-all duration-500 ${
-                    count > 0
-                      ? i === weeklyData.length - 1
-                        ? "bg-primary"
-                        : "bg-primary/60"
-                      : "bg-muted/40"
-                  }`}
+                  className="w-full max-w-[32px] rounded-t-md overflow-hidden transition-all duration-500"
                   style={{ height: `${Math.max(height, 4)}%` }}
-                />
+                >
+                  {total > 0 ? (
+                    <div className="flex flex-col h-full">
+                      <div
+                        className={`${isCurrent ? "bg-status-submitted" : "bg-status-submitted/60"}`}
+                        style={{ height: `${100 - approvedPct}%` }}
+                      />
+                      <div
+                        className={`${isCurrent ? "bg-status-approved" : "bg-status-approved/60"}`}
+                        style={{ height: `${approvedPct}%` }}
+                      />
+                    </div>
+                  ) : (
+                    <div className="h-full bg-muted/40" />
+                  )}
+                </div>
               </div>
               <span className="text-[10px] text-muted-foreground/60">
                 {WEEK_LABELS[i]}
@@ -68,6 +80,17 @@ export function ActivityChart({
             </div>
           );
         })}
+      </div>
+
+      <div className="flex items-center gap-4 text-[10px] text-muted-foreground">
+        <span className="flex items-center gap-1.5">
+          <span className="h-2 w-2 rounded-sm bg-status-approved" />
+          Approved
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="h-2 w-2 rounded-sm bg-status-submitted" />
+          Submitted
+        </span>
       </div>
     </div>
   );

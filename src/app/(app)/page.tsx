@@ -116,7 +116,7 @@ export default async function DashboardPage() {
         .gte("submitted_at", eightWeeksAgo.toISOString())
     : { data: [] as { submitted_at: string; status: string }[] };
 
-  const weeklyData = Array(8).fill(0);
+  const weeklyData = Array.from({ length: 8 }, () => ({ approved: 0, submitted: 0 }));
   const now = Date.now();
   for (const s of activityData ?? []) {
     if (!s.submitted_at) continue;
@@ -124,12 +124,13 @@ export default async function DashboardPage() {
       (now - new Date(s.submitted_at).getTime()) / (7 * 24 * 60 * 60 * 1000)
     );
     const idx = 7 - Math.min(weeksAgo, 7);
-    weeklyData[idx]++;
+    if (s.status === "approved") weeklyData[idx].approved++;
+    else weeklyData[idx].submitted++;
   }
 
   let streak = 0;
   for (let i = weeklyData.length - 1; i >= 0; i--) {
-    if (weeklyData[i] > 0) streak++;
+    if (weeklyData[i].approved + weeklyData[i].submitted > 0) streak++;
     else break;
   }
 
