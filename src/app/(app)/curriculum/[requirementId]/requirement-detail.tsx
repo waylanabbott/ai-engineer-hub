@@ -207,7 +207,7 @@ export function RequirementDetail({
                           isActive
                             ? "text-primary"
                             : isPast
-                              ? "text-green-500"
+                              ? "text-status-approved"
                               : "text-muted-foreground/40"
                         }`}
                       />
@@ -236,7 +236,7 @@ export function RequirementDetail({
                           isActive
                             ? "text-primary"
                             : isPast
-                              ? "text-green-500"
+                              ? "text-status-approved"
                               : "text-muted-foreground/40"
                         }`}
                       />
@@ -256,7 +256,7 @@ export function RequirementDetail({
                   {idx < STATUS_STEPS.length - 1 && (
                     <div
                       className={`h-px w-4 shrink-0 ${
-                        idx < currentIdx ? "bg-green-500" : "bg-border"
+                        idx < currentIdx ? "bg-status-approved" : "bg-border"
                       }`}
                     />
                   )}

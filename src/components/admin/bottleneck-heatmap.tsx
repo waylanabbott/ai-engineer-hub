@@ -131,7 +131,7 @@ export function BottleneckHeatmap({
               <div
                 className={cn(
                   "h-6 w-1 rounded-full shrink-0",
-                  TRACK_DOT[b.requirement.track] ?? "bg-gray-400"
+                  TRACK_DOT[b.requirement.track] ?? "bg-muted"
                 )}
               />
               <div className="flex-1 min-w-0">
@@ -144,12 +144,12 @@ export function BottleneckHeatmap({
               </div>
               <div className="flex items-center gap-3 shrink-0 text-[11px]">
                 {b.stuckCount > 0 && (
-                  <span className="text-amber-600 dark:text-amber-400 font-medium">
+                  <span className="text-status-submitted font-medium">
                     {b.stuckCount} stuck
                   </span>
                 )}
                 {b.revisionCount > 0 && (
-                  <span className="text-red-600 dark:text-red-400 font-medium">
+                  <span className="text-destructive font-medium">
                     {b.revisionCount} revised
                   </span>
                 )}

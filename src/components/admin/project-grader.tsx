@@ -50,14 +50,14 @@ function gradeProject(p: Project) {
     pct >= 90 ? "A" : pct >= 75 ? "B" : pct >= 60 ? "C" : pct >= 40 ? "D" : "F";
   const gradeColor =
     pct >= 90
-      ? "text-green-500"
+      ? "text-status-approved"
       : pct >= 75
-        ? "text-david-red"
+        ? "text-primary"
         : pct >= 60
-          ? "text-amber-500"
+          ? "text-status-submitted"
           : pct >= 40
-            ? "text-orange-500"
-            : "text-red-500";
+            ? "text-status-submitted"
+            : "text-destructive";
   return { score, maxScore, pct, grade, gradeColor, results, criteriaCount: criteria.length };
 }
 
@@ -132,7 +132,7 @@ export function ProjectGrader({ projects }: { projects: Project[] }) {
                 <div key={m.label} className="flex items-center gap-2">
                   <div className="flex-1 h-1.5 rounded-full bg-muted overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-red-400"
+                      className="h-full rounded-full bg-destructive"
                       style={{ width: `${(m.count / m.total) * 100}%` }}
                     />
                   </div>
@@ -186,8 +186,8 @@ export function ProjectGrader({ projects }: { projects: Project[] }) {
                       className={cn(
                         "text-[9px] rounded px-1.5 py-0.5 font-medium",
                         r.met
-                          ? "bg-green-50 text-green-700 dark:bg-green-950/30 dark:text-green-400"
-                          : "bg-red-50 text-red-600 dark:bg-red-950/30 dark:text-red-400"
+                          ? "bg-status-approved/10 text-status-approved"
+                          : "bg-destructive/10 text-destructive"
                       )}
                     >
                       {r.met ? "+" : "-"} {r.label}

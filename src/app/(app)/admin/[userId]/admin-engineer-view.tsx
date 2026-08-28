@@ -302,7 +302,7 @@ export function AdminEngineerView({
                     </p>
                   )}
                   {req.submission.review_notes && (
-                    <p className="text-xs text-amber-700 dark:text-amber-300">
+                    <p className="text-xs text-status-submitted">
                       <span className="font-medium">Review note:</span>{" "}
                       {req.submission.review_notes}
                     </p>
@@ -316,10 +316,10 @@ export function AdminEngineerView({
                   {aiReviews[req.id] ? (
                     <div className={`rounded-lg p-3 text-xs space-y-1.5 ${
                       aiReviews[req.id].verdict === "approve"
-                        ? "bg-green-950/30 border border-green-800/30"
+                        ? "bg-status-approved/10 border border-status-approved/20"
                         : aiReviews[req.id].verdict === "reject"
-                          ? "bg-red-950/30 border border-red-800/30"
-                          : "bg-amber-950/30 border border-amber-800/30"
+                          ? "bg-destructive/10 border border-destructive/20"
+                          : "bg-status-submitted/10 border border-status-submitted/20"
                     }`}>
                       <div className="flex items-center gap-2">
                         <Sparkles className="h-3.5 w-3.5 text-david-red" />
@@ -396,7 +396,7 @@ export function AdminEngineerView({
                         size="sm"
                         onClick={() => handleApprove(req.id)}
                         disabled={isPending}
-                        className="gap-1.5 text-xs bg-green-600 hover:bg-green-700"
+                        className="gap-1.5 text-xs bg-status-approved hover:bg-status-approved/90 text-white"
                       >
                         <CheckCircle2 className="h-3.5 w-3.5" />
                         Approve

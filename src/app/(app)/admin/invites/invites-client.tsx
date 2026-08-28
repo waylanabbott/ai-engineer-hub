@@ -44,21 +44,21 @@ function StatusBadge({ status }: { status: "pending" | "accepted" | "expired" })
   switch (status) {
     case "pending":
       return (
-        <Badge variant="outline" className="gap-1 border-amber-500/30 text-amber-400">
+        <Badge variant="outline" className="gap-1 border-status-submitted/30 text-status-submitted">
           <Clock className="h-3 w-3" />
           Pending
         </Badge>
       );
     case "accepted":
       return (
-        <Badge variant="outline" className="gap-1 border-green-500/30 text-green-400">
+        <Badge variant="outline" className="gap-1 border-status-approved/30 text-status-approved">
           <CheckCircle2 className="h-3 w-3" />
           Accepted
         </Badge>
       );
     case "expired":
       return (
-        <Badge variant="outline" className="gap-1 border-red-500/30 text-red-400">
+        <Badge variant="outline" className="gap-1 border-destructive/30 text-destructive">
           <XCircle className="h-3 w-3" />
           Expired
         </Badge>
@@ -197,8 +197,8 @@ export function InvitesClient({ invites: initialInvites }: { invites: Invite[] }
           <div
             className={`mt-4 rounded-lg p-3 text-sm ${
               message.type === "error"
-                ? "bg-red-950/50 text-red-300"
-                : "bg-green-950/50 text-green-300"
+                ? "bg-destructive/10 text-destructive"
+                : "bg-status-approved/10 text-status-approved"
             }`}
           >
             {message.text}
@@ -219,8 +219,8 @@ export function InvitesClient({ invites: initialInvites }: { invites: Invite[] }
                 className="glass-card rounded-xl p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-amber-500/10 shrink-0">
-                    <Mail className="h-4 w-4 text-amber-400" />
+                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-status-submitted/10 shrink-0">
+                    <Mail className="h-4 w-4 text-status-submitted" />
                   </div>
                   <div className="min-w-0">
                     <p className="text-sm font-medium truncate">{invite.email}</p>
@@ -247,7 +247,7 @@ export function InvitesClient({ invites: initialInvites }: { invites: Invite[] }
                     title="Copy signup link"
                   >
                     {copiedToken === invite.token ? (
-                      <Check className="h-3.5 w-3.5 text-green-400" />
+                      <Check className="h-3.5 w-3.5 text-status-approved" />
                     ) : (
                       <Copy className="h-3.5 w-3.5" />
                     )}
@@ -255,7 +255,7 @@ export function InvitesClient({ invites: initialInvites }: { invites: Invite[] }
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="h-8 w-8 text-red-400 hover:text-red-300 hover:bg-red-950/50"
+                    className="h-8 w-8 text-destructive hover:text-destructive/80 hover:bg-destructive/10"
                     onClick={() => handleRevoke(invite.id)}
                     disabled={revokingId === invite.id}
                     title="Revoke invite"
@@ -291,15 +291,15 @@ export function InvitesClient({ invites: initialInvites }: { invites: Invite[] }
                     <div
                       className={`flex h-9 w-9 items-center justify-center rounded-full shrink-0 ${
                         status === "accepted"
-                          ? "bg-green-500/10"
-                          : "bg-red-500/10"
+                          ? "bg-status-approved/10"
+                          : "bg-destructive/10"
                       }`}
                     >
                       <Mail
                         className={`h-4 w-4 ${
                           status === "accepted"
-                            ? "text-green-400"
-                            : "text-red-400"
+                            ? "text-status-approved"
+                            : "text-destructive"
                         }`}
                       />
                     </div>

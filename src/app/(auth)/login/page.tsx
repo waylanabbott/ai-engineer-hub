@@ -198,8 +198,8 @@ export default function LoginPage() {
             <div
               className={`mt-4 rounded-lg p-3 text-sm text-center ${
                 message.type === "error"
-                  ? "bg-red-950/50 text-red-300"
-                  : "bg-green-950/50 text-green-300"
+                  ? "bg-destructive/10 text-destructive"
+                  : "bg-status-approved/10 text-status-approved"
               }`}
             >
               {message.text}

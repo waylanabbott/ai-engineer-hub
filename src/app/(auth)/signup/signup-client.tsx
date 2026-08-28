@@ -148,8 +148,8 @@ export function SignupClient() {
         <BrandingPanel />
         <div className="flex flex-1 items-center justify-center p-8 bg-background">
           <div className="w-full max-w-sm text-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-red-950/50 mx-auto mb-4">
-              <XCircle className="h-8 w-8 text-red-400" />
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-destructive/10 mx-auto mb-4">
+              <XCircle className="h-8 w-8 text-destructive" />
             </div>
             <h2 className="font-heading text-2xl font-bold tracking-tight mb-2">
               Invalid Invite
@@ -192,8 +192,8 @@ export function SignupClient() {
           </div>
 
           <div className="mb-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-green-950/50 mb-4">
-              <CheckCircle2 className="h-5 w-5 text-green-400" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-status-approved/10 mb-4">
+              <CheckCircle2 className="h-5 w-5 text-status-approved" />
             </div>
             <h2 className="font-heading text-2xl font-bold tracking-tight">
               You&apos;ve been invited
@@ -270,8 +270,8 @@ export function SignupClient() {
             <div
               className={`mt-4 rounded-lg p-3 text-sm text-center ${
                 message.type === "error"
-                  ? "bg-red-950/50 text-red-300"
-                  : "bg-green-950/50 text-green-300"
+                  ? "bg-destructive/10 text-destructive"
+                  : "bg-status-approved/10 text-status-approved"
               }`}
             >
               {message.text}

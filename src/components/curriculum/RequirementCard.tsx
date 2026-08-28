@@ -94,7 +94,7 @@ export function RequirementCard({ req }: { req: RequirementWithStatus }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-green-500/10 px-2 py-1 text-[11px] font-medium text-green-600 hover:bg-green-500/20 transition-colors"
+                      className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-status-approved/10 px-2 py-1 text-[11px] font-medium text-status-approved hover:bg-status-approved/20 transition-colors"
                     />
                   }
                 >
@@ -143,7 +143,7 @@ export function RequirementCard({ req }: { req: RequirementWithStatus }) {
             size="sm"
             onClick={handleQuickComplete}
             disabled={isPending}
-            className="h-7 px-2 text-xs text-muted-foreground hover:text-green-600 dark:hover:text-green-400"
+            className="h-7 px-2 text-xs text-muted-foreground hover:text-status-approved"
           >
             <CheckCircle2 className="mr-1 h-3.5 w-3.5" />
             {isPending ? "Saving..." : "Mark complete"}

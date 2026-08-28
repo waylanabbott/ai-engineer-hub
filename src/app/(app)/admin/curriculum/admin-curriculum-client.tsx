@@ -477,7 +477,7 @@ export function AdminCurriculumClient({
                               "h-8 w-1 rounded-full shrink-0",
                               TRACK_COLORS[
                                 req.track as keyof typeof TRACK_COLORS
-                              ] ?? "bg-gray-300"
+                              ] ?? "bg-muted"
                             )}
                           />
                           <div className="flex-1 min-w-0">
@@ -504,10 +504,10 @@ export function AdminCurriculumClient({
                             <button
                               onClick={() => handleDelete(req.id, req.title)}
                               disabled={deleting}
-                              className="rounded p-1.5 hover:bg-red-50 dark:hover:bg-red-950/30"
+                              className="rounded p-1.5 hover:bg-destructive/10"
                               title="Delete"
                             >
-                              <Trash2 className="h-3.5 w-3.5 text-red-500" />
+                              <Trash2 className="h-3.5 w-3.5 text-destructive" />
                             </button>
                           </div>
                         </div>

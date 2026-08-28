@@ -138,7 +138,7 @@ export function PRsClient({ prs }: { prs: Tables<"open_claw_prs">[] }) {
         </CardHeader>
         <CardContent>
           <div className="flex items-center gap-3">
-            <GitPullRequest className="h-8 w-8 text-green-600" />
+            <GitPullRequest className="h-8 w-8 text-status-approved" />
             <div className="flex-1">
               <div className="text-3xl font-bold">
                 {mergedCount} / {TARGET}

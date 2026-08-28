@@ -41,10 +41,10 @@ function evaluatePassword(pw: string): PasswordStrength {
   ];
   const score = checks.filter((c) => c.met).length;
 
-  if (score <= 2) return { score, label: "Weak", color: "bg-red-500", checks };
-  if (score === 3) return { score, label: "Fair", color: "bg-amber-500", checks };
-  if (score === 4) return { score, label: "Strong", color: "bg-david-red", checks };
-  return { score, label: "Very strong", color: "bg-green-500", checks };
+  if (score <= 2) return { score, label: "Weak", color: "bg-destructive", checks };
+  if (score === 3) return { score, label: "Fair", color: "bg-status-submitted", checks };
+  if (score === 4) return { score, label: "Strong", color: "bg-primary", checks };
+  return { score, label: "Very strong", color: "bg-status-approved", checks };
 }
 
 type GitHubConnection = {
@@ -423,12 +423,12 @@ export function SettingsClient({
                   <span
                     className={`text-[11px] font-medium ${
                       strength.score <= 2
-                        ? "text-red-500"
+                        ? "text-destructive"
                         : strength.score === 3
-                          ? "text-amber-500"
+                          ? "text-status-submitted"
                           : strength.score === 4
-                            ? "text-david-red"
-                            : "text-green-500"
+                            ? "text-primary"
+                            : "text-status-approved"
                     }`}
                   >
                     {strength.label}
@@ -441,7 +441,7 @@ export function SettingsClient({
                       className="flex items-center gap-1.5 text-[11px]"
                     >
                       {check.met ? (
-                        <Check className="h-3 w-3 text-green-500 shrink-0" />
+                        <Check className="h-3 w-3 text-status-approved shrink-0" />
                       ) : (
                         <X className="h-3 w-3 text-muted-foreground/40 shrink-0" />
                       )}
@@ -475,13 +475,13 @@ export function SettingsClient({
               className="max-w-sm"
             />
             {confirmPw.length > 0 && !passwordsMatch && (
-              <p className="text-[11px] text-red-500 flex items-center gap-1">
+              <p className="text-[11px] text-destructive flex items-center gap-1">
                 <X className="h-3 w-3" />
                 Passwords don&apos;t match
               </p>
             )}
             {passwordsMatch && (
-              <p className="text-[11px] text-green-500 flex items-center gap-1">
+              <p className="text-[11px] text-status-approved flex items-center gap-1">
                 <Check className="h-3 w-3" />
                 Passwords match
               </p>
