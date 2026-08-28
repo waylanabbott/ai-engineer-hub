@@ -81,16 +81,16 @@ export function RequirementFilters({
 
       <div>
         <Label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Level</Label>
-        <div className="mt-2 flex gap-2">
+        <div className="mt-2 inline-flex rounded-lg border border-border bg-muted/30 p-0.5">
           {levelChips.map((chip) => (
             <button
               key={chip.value}
               onClick={() => toggleLevel(chip.value)}
               className={cn(
-                "rounded-full border px-3 py-1 text-xs font-semibold transition-colors",
+                "rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
                 filters.levels.includes(chip.value)
-                  ? chip.color
-                  : "bg-muted/50 text-muted-foreground border-transparent"
+                  ? "bg-card text-foreground shadow-sm"
+                  : "text-muted-foreground hover:text-foreground"
               )}
             >
               {chip.label}
@@ -101,18 +101,19 @@ export function RequirementFilters({
 
       <div>
         <Label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Track</Label>
-        <div className="mt-2 flex flex-wrap gap-2">
+        <div className="mt-2 inline-flex rounded-lg border border-border bg-muted/30 p-0.5">
           {trackChips.map((chip) => (
             <button
               key={chip.value}
               onClick={() => toggleTrack(chip.value)}
               className={cn(
-                "rounded-full border px-3 py-1 text-xs font-semibold transition-colors",
+                "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
                 filters.tracks.includes(chip.value)
-                  ? chip.color
-                  : "bg-muted/50 text-muted-foreground border-transparent"
+                  ? "bg-card text-foreground shadow-sm"
+                  : "text-muted-foreground hover:text-foreground"
               )}
             >
+              <span className={cn("h-2 w-2 rounded-full", `bg-track-${chip.value}`)} />
               {chip.label}
             </button>
           ))}

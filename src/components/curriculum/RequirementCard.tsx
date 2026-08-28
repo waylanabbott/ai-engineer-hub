@@ -13,7 +13,8 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { quickMarkComplete } from "@/lib/actions/curriculum";
-import { TRACK_BORDER_COLORS, LEVEL_TITLES } from "@/lib/utils/constants";
+import { TRACK_BORDER_COLORS, TRACK_LABELS, LEVEL_TITLES } from "@/lib/utils/constants";
+import { cn } from "@/lib/utils";
 import { useTransition } from "react";
 
 export type GitHubMatchInfo = {
@@ -41,13 +42,6 @@ export type RequirementWithStatus = {
   githubMatch?: GitHubMatchInfo;
 };
 
-const TRACK_LABELS: Record<string, string> = {
-  learn: "Learn",
-  build: "Build",
-  deliver: "Deliver",
-  operate: "Operate",
-};
-
 export function RequirementCard({ req }: { req: RequirementWithStatus }) {
   const [isPending, startTransition] = useTransition();
   const borderColor =
@@ -63,7 +57,11 @@ export function RequirementCard({ req }: { req: RequirementWithStatus }) {
   return (
     <Link
       href={`/curriculum/${req.id}`}
-      className={`glass-card group block rounded-xl p-4 transition-all hover:shadow-lg hover:shadow-black/5 hover:-translate-y-px border-l-4 ${borderColor}`}
+      className={cn(
+        "glass-card group block rounded-xl p-4 transition-all hover:shadow-lg hover:shadow-black/5 hover:-translate-y-px border-l-4",
+        borderColor,
+        req.status === "approved" && "opacity-75"
+      )}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
@@ -76,6 +74,9 @@ export function RequirementCard({ req }: { req: RequirementWithStatus }) {
           </div>
           <div className="flex items-center gap-2 mb-1">
             <h3 className="text-sm font-medium leading-snug">{req.title}</h3>
+            {req.status === "approved" && (
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-status-approved" />
+            )}
             <LevelBadge level={req.level as 1 | 2 | 3} />
           </div>
           {req.description && (
@@ -117,7 +118,7 @@ export function RequirementCard({ req }: { req: RequirementWithStatus }) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1 rounded-md bg-david-red/10 px-2 py-1 text-[10px] font-medium text-david-red hover:bg-david-red/20 transition-colors"
+              className="inline-flex items-center gap-1 rounded-md bg-primary/10 px-2 py-1 text-[10px] font-medium text-primary hover:bg-primary/20 transition-colors"
             >
               <ExternalLink className="h-3 w-3" />
               Open

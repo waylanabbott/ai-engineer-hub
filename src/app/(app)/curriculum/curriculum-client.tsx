@@ -72,7 +72,7 @@ export function CurriculumClient({
             <p className="text-xs text-muted-foreground">
               {approvedCount} of {totalCount} completed
               {inProgressCount > 0 && (
-                <span className="ml-1 text-david-red">
+                <span className="ml-1 text-status-in-progress">
                   &middot; {inProgressCount} in progress
                 </span>
               )}
@@ -100,7 +100,7 @@ export function CurriculumClient({
         </div>
         <div className="h-2 w-full rounded-full bg-muted/50 overflow-hidden">
           <div
-            className="h-full rounded-full bg-david-red transition-all duration-500"
+            className="h-full rounded-full bg-primary animate-progress"
             style={{ width: `${pct}%` }}
           />
         </div>
