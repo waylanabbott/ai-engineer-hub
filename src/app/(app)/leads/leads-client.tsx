@@ -61,27 +61,27 @@ const stages = [
 const stageConfig: Record<string, { label: string; className: string }> = {
   sourced: {
     label: "Sourced",
-    className: "bg-slate-50 text-slate-700 border-slate-200",
+    className: "bg-status-todo/10 text-status-todo border-status-todo/20",
   },
   contacted: {
     label: "Contacted",
-    className: "bg-david-red/10 text-david-red border-david-red/20",
+    className: "bg-status-in-progress/10 text-status-in-progress border-status-in-progress/20",
   },
   discovery_scheduled: {
     label: "Discovery",
-    className: "bg-amber-50 text-amber-700 border-amber-200",
+    className: "bg-status-submitted/10 text-status-submitted border-status-submitted/20",
   },
   qualified: {
     label: "Qualified",
-    className: "bg-muted text-foreground/70 border-border",
+    className: "bg-muted text-muted-foreground border-border",
   },
   closed_won: {
     label: "Won",
-    className: "bg-green-50 text-green-700 border-green-200",
+    className: "bg-status-approved/10 text-status-approved border-status-approved/20",
   },
   closed_lost: {
     label: "Lost",
-    className: "bg-red-50 text-red-700 border-red-200",
+    className: "bg-status-needs-revision/10 text-status-needs-revision border-status-needs-revision/20",
   },
 };
 

@@ -313,7 +313,7 @@ function GitHubRepoCard({ repo }: { repo: GitHubRepo }) {
         <CardContent className="space-y-3">
           <div className="flex items-center gap-3">
             {repo.homepage && (
-              <span className="inline-flex items-center gap-1 text-xs text-david-red">
+              <span className="inline-flex items-center gap-1 text-xs text-primary">
                 <ExternalLink className="h-3 w-3" />
                 Live
               </span>
@@ -335,7 +335,7 @@ function GitHubRepoCard({ repo }: { repo: GitHubRepo }) {
               {repo.ai_technologies.slice(0, 6).map((tech) => (
                 <span
                   key={tech}
-                  className="inline-flex items-center rounded-md bg-david-red/10 px-1.5 py-0.5 text-[10px] font-medium text-david-red"
+                  className="inline-flex items-center rounded-md bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary"
                 >
                   {tech}
                 </span>
@@ -382,7 +382,7 @@ function ProjectCard({ project }: { project: Tables<"projects"> }) {
         <CardContent className="space-y-3">
           <div className="flex items-center gap-3">
             {project.vercel_url && (
-              <span className="inline-flex items-center gap-1 text-xs text-david-red">
+              <span className="inline-flex items-center gap-1 text-xs text-primary">
                 <ExternalLink className="h-3 w-3" />
                 Live
               </span>

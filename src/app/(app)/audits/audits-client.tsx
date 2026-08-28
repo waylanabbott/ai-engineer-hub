@@ -32,19 +32,19 @@ import { createAudit } from "@/lib/actions/audits";
 const statusConfig: Record<string, { label: string; className: string }> = {
   scheduled: {
     label: "Scheduled",
-    className: "bg-david-red/10 text-david-red border-david-red/20",
+    className: "bg-status-in-progress/10 text-status-in-progress border-status-in-progress/20",
   },
   in_progress: {
     label: "In Progress",
-    className: "bg-amber-50 text-amber-700 border-amber-200",
+    className: "bg-status-submitted/10 text-status-submitted border-status-submitted/20",
   },
   report_drafted: {
     label: "Report Drafted",
-    className: "bg-muted text-foreground/70 border-border",
+    className: "bg-muted text-muted-foreground border-border",
   },
   delivered: {
     label: "Delivered",
-    className: "bg-green-50 text-green-700 border-green-200",
+    className: "bg-status-approved/10 text-status-approved border-status-approved/20",
   },
 };
 
@@ -253,7 +253,7 @@ function AuditList({
                   {audit.is_self_sourced && (
                     <Badge
                       variant="outline"
-                      className="gap-1 bg-emerald-50 text-emerald-700 border-emerald-200"
+                      className="gap-1 bg-status-approved/10 text-status-approved border-status-approved/20"
                     >
                       <UserCheck className="h-3 w-3" />
                       Self-sourced

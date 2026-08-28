@@ -47,12 +47,12 @@ const docTypeLabels: Record<string, string> = {
 };
 
 const docTypeColors: Record<string, string> = {
-  runbook: "bg-david-red/10 text-david-red border-david-red/20",
-  sop: "bg-muted text-foreground/70 border-border",
-  architecture: "bg-amber-50 text-amber-700 border-amber-200",
-  postmortem: "bg-red-50 text-red-700 border-red-200",
-  guide: "bg-green-50 text-green-700 border-green-200",
-  template: "bg-slate-50 text-slate-700 border-slate-200",
+  runbook: "bg-primary/10 text-primary border-primary/20",
+  sop: "bg-muted text-muted-foreground border-border",
+  architecture: "bg-status-submitted/10 text-status-submitted border-status-submitted/20",
+  postmortem: "bg-status-needs-revision/10 text-status-needs-revision border-status-needs-revision/20",
+  guide: "bg-status-approved/10 text-status-approved border-status-approved/20",
+  template: "bg-status-todo/10 text-status-todo border-status-todo/20",
   other: "bg-muted text-muted-foreground border-muted",
 };
 
@@ -248,7 +248,7 @@ export function DocsClient({ docs }: { docs: Tables<"internal_docs">[] }) {
                     href={doc.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sm text-david-red hover:underline"
+                    className="inline-flex items-center gap-1 text-sm text-primary hover:underline"
                   >
                     <ExternalLink className="h-4 w-4" />
                   </a>
