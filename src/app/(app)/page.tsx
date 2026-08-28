@@ -141,7 +141,9 @@ export default async function DashboardPage() {
     <div className="space-y-8">
       {!githubConnection && <GitHubBanner />}
 
-      <div className="glass-card rounded-2xl p-6">
+      <div className="relative">
+        <div className="pointer-events-none absolute inset-0 -top-6 -mx-6 h-48 bg-gradient-to-b from-david-red/[0.03] to-transparent lg:-mx-8 lg:-top-8" />
+      <div className="glass-card relative rounded-2xl p-6">
         <div className="flex items-end justify-between mb-4">
           <div>
             <p className="text-sm text-muted-foreground">Overall Progress</p>
@@ -170,7 +172,7 @@ export default async function DashboardPage() {
             </p>
             <Link
               href="/report"
-              className="text-xs text-david-red hover:underline"
+              className="text-xs text-primary hover:underline"
             >
               View report
             </Link>
@@ -178,10 +180,11 @@ export default async function DashboardPage() {
         </div>
         <div className="h-2.5 w-full rounded-full bg-muted/50 overflow-hidden">
           <div
-            className="h-full rounded-full bg-david-red transition-all duration-700"
+            className="h-full rounded-full bg-david-red animate-progress"
             style={{ width: `${overallPct}%` }}
           />
         </div>
+      </div>
       </div>
 
       <ActivityChart

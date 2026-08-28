@@ -55,8 +55,8 @@ export function ActivityChart({
                   className={`w-full max-w-[32px] rounded-t-md transition-all duration-500 ${
                     count > 0
                       ? i === weeklyData.length - 1
-                        ? "bg-david-red"
-                        : "bg-david-red/60"
+                        ? "bg-primary"
+                        : "bg-primary/60"
                       : "bg-muted/40"
                   }`}
                   style={{ height: `${Math.max(height, 4)}%` }}

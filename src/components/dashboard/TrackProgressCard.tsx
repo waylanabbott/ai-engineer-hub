@@ -4,30 +4,30 @@ const trackConfig = {
   learn: {
     icon: BookOpen,
     label: "Learn",
-    bar: "bg-david-red",
-    bg: "bg-david-red/10",
-    text: "text-david-red",
+    bar: "bg-track-learn",
+    bg: "bg-track-learn/10",
+    text: "text-track-learn",
   },
   build: {
     icon: Hammer,
     label: "Build",
-    bar: "bg-foreground/70",
-    bg: "bg-foreground/5",
-    text: "text-foreground/70",
+    bar: "bg-track-build",
+    bg: "bg-track-build/10",
+    text: "text-track-build",
   },
   deliver: {
     icon: Megaphone,
     label: "Deliver",
-    bar: "bg-david-red-light",
-    bg: "bg-david-red-light/10",
-    text: "text-david-red-light",
+    bar: "bg-track-deliver",
+    bg: "bg-track-deliver/10",
+    text: "text-track-deliver",
   },
   operate: {
     icon: Settings,
     label: "Operate",
-    bar: "bg-muted-foreground",
-    bg: "bg-muted-foreground/10",
-    text: "text-muted-foreground",
+    bar: "bg-track-operate",
+    bg: "bg-track-operate/10",
+    text: "text-track-operate",
   },
 } as const;
 
@@ -57,7 +57,7 @@ export function TrackProgressCard({
       </div>
       <div className="h-2 w-full rounded-full bg-muted/50 overflow-hidden">
         <div
-          className={`h-full rounded-full ${config.bar} transition-all duration-500`}
+          className={`h-full rounded-full ${config.bar} animate-progress`}
           style={{ width: `${pct}%` }}
         />
       </div>

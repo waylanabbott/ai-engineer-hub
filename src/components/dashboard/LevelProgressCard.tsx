@@ -51,7 +51,10 @@ export function LevelProgressCard({
       className="glass-card group flex flex-col items-center gap-3 rounded-2xl p-6 transition-all hover:shadow-lg hover:shadow-black/5 hover:-translate-y-0.5"
     >
       <div className="relative h-24 w-24">
-        <svg className="h-full w-full -rotate-90" viewBox="0 0 100 100">
+        {level === 3 && (
+          <div className="absolute inset-[-20%] rounded-full bg-david-red/8 blur-xl" />
+        )}
+        <svg className="relative h-full w-full -rotate-90" viewBox="0 0 100 100">
           <defs>
             {gradient && (
               <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
