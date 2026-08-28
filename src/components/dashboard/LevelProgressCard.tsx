@@ -5,9 +5,9 @@ import { LEVEL_TITLES } from "@/lib/utils/constants";
 import { Lock } from "lucide-react";
 
 const levelGradients: Record<number, { from: string; to: string }> = {
-  1: { from: "#a3a3a3", to: "#737373" },
-  2: { from: "#c4243b", to: "#9c1d30" },
-  3: { from: "#f5f5f5", to: "#d4d4d4" },
+  1: { from: "oklch(0.76 0.05 70)", to: "oklch(0.68 0.04 70)" },
+  2: { from: "oklch(0.82 0.02 260)", to: "oklch(0.74 0.02 260)" },
+  3: { from: "oklch(0.60 0.22 25)", to: "oklch(0.52 0.18 25)" },
 };
 
 export function LevelProgressCard({
@@ -36,7 +36,7 @@ export function LevelProgressCard({
           <Lock className="h-7 w-7 text-muted-foreground/30" />
         </div>
         <div className="text-center">
-          <p className="text-sm font-semibold font-heading">
+          <p className="text-sm font-semibold">
             {title?.full ?? `Level ${level}`}
           </p>
           <p className="text-xs text-muted-foreground">Coming soon</p>
@@ -89,7 +89,7 @@ export function LevelProgressCard({
         </div>
       </div>
       <div className="text-center">
-        <p className="text-sm font-semibold font-heading">
+        <p className="text-sm font-semibold">
           {title?.full ?? `Level ${level}`}
         </p>
         <p className="text-xs text-muted-foreground tabular-nums">

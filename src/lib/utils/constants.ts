@@ -47,3 +47,17 @@ export const LEVELS = [1, 2, 3] as const;
 
 export type Track = (typeof TRACKS)[number];
 export type Level = (typeof LEVELS)[number];
+
+export const TRACK_SUBTLE_BG = {
+  learn: "bg-track-learn-subtle",
+  build: "bg-track-build-subtle",
+  deliver: "bg-track-deliver-subtle",
+  operate: "bg-track-operate-subtle",
+} as const;
+
+export const TRACK_LABELS: Record<string, string> = {
+  learn: "Learn",
+  build: "Build",
+  deliver: "Deliver",
+  operate: "Operate",
+};

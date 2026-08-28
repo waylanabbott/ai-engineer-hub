@@ -8,31 +8,31 @@ const statusConfig = {
     label: "To Do",
     icon: Circle,
     className:
-      "bg-muted text-muted-foreground border-muted-foreground/20",
+      "bg-status-todo/10 text-status-todo border-status-todo/20",
   },
   in_progress: {
     label: "In Progress",
     icon: Clock,
     className:
-      "bg-david-red/10 text-david-red border-david-red/20",
+      "bg-status-in-progress/10 text-status-in-progress border-status-in-progress/20",
   },
   submitted: {
     label: "Submitted",
     icon: Send,
     className:
-      "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800",
+      "bg-status-submitted/10 text-status-submitted border-status-submitted/20",
   },
   approved: {
     label: "Approved",
     icon: CheckCircle2,
     className:
-      "bg-green-50 text-green-700 border-green-200 dark:bg-green-950/50 dark:text-green-300 dark:border-green-800",
+      "bg-status-approved/10 text-status-approved border-status-approved/20",
   },
   needs_revision: {
     label: "Needs Revision",
     icon: AlertCircle,
     className:
-      "bg-red-50 text-red-700 border-red-200 dark:bg-red-950/50 dark:text-red-300 dark:border-red-800",
+      "bg-status-needs-revision/10 text-status-needs-revision border-status-needs-revision/20",
   },
 } as const;
 
