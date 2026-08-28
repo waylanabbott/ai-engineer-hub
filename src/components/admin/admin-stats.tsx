@@ -70,7 +70,7 @@ export function AdminStats({
       {/* Time to approve */}
       <div className="glass-card rounded-2xl p-5">
         <div className="flex items-center gap-2 mb-2">
-          <Clock className="h-4 w-4 text-david-red" />
+          <Clock className="h-4 w-4 text-primary" />
           <span className="text-xs text-muted-foreground uppercase tracking-wider font-medium">
             Avg Review Time
           </span>
@@ -94,7 +94,7 @@ export function AdminStats({
       {/* Revision rate */}
       <div className="glass-card rounded-2xl p-5">
         <div className="flex items-center gap-2 mb-2">
-          <RotateCcw className="h-4 w-4 text-amber-500" />
+          <RotateCcw className="h-4 w-4 text-status-submitted" />
           <span className="text-xs text-muted-foreground uppercase tracking-wider font-medium">
             Revision Rate
           </span>
@@ -114,20 +114,20 @@ export function AdminStats({
       <div className="glass-card rounded-2xl p-5">
         <div className="flex items-center gap-2 mb-2">
           <AlertCircle
-            className={`h-4 w-4 ${stats.staleEngineers.length > 0 ? "text-red-500" : "text-green-500"}`}
+            className={`h-4 w-4 ${stats.staleEngineers.length > 0 ? "text-status-needs-revision" : "text-status-approved"}`}
           />
           <span className="text-xs text-muted-foreground uppercase tracking-wider font-medium">
             Stale (7d+)
           </span>
         </div>
         {stats.staleEngineers.length === 0 ? (
-          <p className="text-sm text-green-600 dark:text-green-400 font-medium">
+          <p className="text-sm text-status-approved font-medium">
             All active
           </p>
         ) : (
           <div className="space-y-1">
             {stats.staleEngineers.map((eng) => (
-              <p key={eng.id} className="text-sm font-medium text-red-600 dark:text-red-400">
+              <p key={eng.id} className="text-sm font-medium text-status-needs-revision">
                 {eng.display_name ?? eng.email.split("@")[0]}
               </p>
             ))}

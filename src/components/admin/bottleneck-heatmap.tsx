@@ -28,10 +28,10 @@ type BottleneckItem = {
 };
 
 const TRACK_DOT: Record<string, string> = {
-  learn: "bg-david-red",
-  build: "bg-foreground/50",
-  deliver: "bg-david-red-light",
-  operate: "bg-muted-foreground",
+  learn: "bg-track-learn",
+  build: "bg-track-build",
+  deliver: "bg-track-deliver",
+  operate: "bg-track-operate",
 };
 
 export function BottleneckHeatmap({
@@ -121,12 +121,12 @@ export function BottleneckHeatmap({
               key={b.requirement.id}
               className={cn(
                 "flex items-center gap-3 rounded-lg border p-3 transition-colors",
-                severity === "high" && "border-red-200 bg-red-50/50 dark:border-red-900/50 dark:bg-red-950/20",
-                severity === "medium" && "border-amber-200 bg-amber-50/50 dark:border-amber-900/50 dark:bg-amber-950/20"
+                severity === "high" && "border-status-needs-revision/30 bg-status-needs-revision/5",
+                severity === "medium" && "border-status-submitted/30 bg-status-submitted/5"
               )}
             >
               {severity === "high" && (
-                <AlertTriangle className="h-4 w-4 text-red-500 shrink-0" />
+                <AlertTriangle className="h-4 w-4 text-status-needs-revision shrink-0" />
               )}
               <div
                 className={cn(

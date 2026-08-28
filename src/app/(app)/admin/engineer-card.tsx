@@ -48,7 +48,7 @@ export function EngineerCard({
 
   return (
     <div className="glass-card group flex items-center gap-4 rounded-2xl p-5 transition-all hover:shadow-lg hover:shadow-black/5">
-      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-david-red text-white text-sm font-bold shrink-0">
+      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white text-sm font-bold shrink-0">
         {(engineer.display_name ?? engineer.email)?.[0]?.toUpperCase() ?? "?"}
       </div>
       <div className="flex-1 min-w-0">
@@ -81,9 +81,9 @@ export function EngineerCard({
       </div>
       <div className="flex items-center gap-4 shrink-0">
         {pending > 0 && (
-          <div className="flex items-center gap-1.5 rounded-lg bg-amber-50 px-2.5 py-1 dark:bg-amber-950/50">
-            <Send className="h-3 w-3 text-amber-600 dark:text-amber-400" />
-            <span className="text-xs font-medium text-amber-700 dark:text-amber-300">
+          <div className="flex items-center gap-1.5 rounded-lg bg-status-submitted/10 px-2.5 py-1">
+            <Send className="h-3 w-3 text-status-submitted" />
+            <span className="text-xs font-medium text-status-submitted">
               {pending} to review
             </span>
           </div>
@@ -102,7 +102,7 @@ export function EngineerCard({
         </div>
         <div className="w-24 h-2 rounded-full bg-muted/50 overflow-hidden hidden sm:block">
           <div
-            className="h-full rounded-full bg-david-red transition-all"
+            className="h-full rounded-full bg-primary animate-progress"
             style={{ width: `${pct}%` }}
           />
         </div>

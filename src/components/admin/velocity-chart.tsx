@@ -77,11 +77,11 @@ export function VelocityChart({
     }
 
     const colors = [
-      "bg-david-red",
-      "bg-foreground/50",
-      "bg-david-red-light",
-      "bg-muted-foreground",
-      "bg-foreground/30",
+      "bg-chart-1",
+      "bg-chart-2",
+      "bg-chart-3",
+      "bg-chart-4",
+      "bg-chart-5",
     ];
     const engColors: Record<string, string> = {};
     engineers.forEach((e, i) => {

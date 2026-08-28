@@ -38,10 +38,10 @@ const TRACK_LABELS: Record<string, string> = {
 };
 
 const TRACK_DOT_COLORS: Record<string, string> = {
-  learn: "bg-david-red",
-  build: "bg-teal-500",
-  deliver: "bg-amber-500",
-  operate: "bg-muted-foreground",
+  learn: "bg-track-learn",
+  build: "bg-track-build",
+  deliver: "bg-track-deliver",
+  operate: "bg-track-operate",
 };
 
 type FormState = {

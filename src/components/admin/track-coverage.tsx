@@ -23,10 +23,10 @@ type Engineer = {
 const TRACKS = ["learn", "build", "deliver", "operate"] as const;
 
 const TRACK_COLORS: Record<string, { bar: string; bg: string; text: string }> = {
-  learn: { bar: "bg-david-red", bg: "bg-david-red/10", text: "text-david-red" },
-  build: { bar: "bg-foreground/50", bg: "bg-foreground/5", text: "text-foreground/70" },
-  deliver: { bar: "bg-david-red-light", bg: "bg-david-red-light/10", text: "text-david-red-light" },
-  operate: { bar: "bg-muted-foreground", bg: "bg-muted-foreground/10", text: "text-muted-foreground" },
+  learn: { bar: "bg-track-learn", bg: "bg-track-learn/10", text: "text-track-learn" },
+  build: { bar: "bg-track-build", bg: "bg-track-build/10", text: "text-track-build" },
+  deliver: { bar: "bg-track-deliver", bg: "bg-track-deliver/10", text: "text-track-deliver" },
+  operate: { bar: "bg-track-operate", bg: "bg-track-operate/10", text: "text-track-operate" },
 };
 
 export function TrackCoverage({
@@ -88,7 +88,7 @@ export function TrackCoverage({
                 {d.engineer.display_name ?? d.engineer.email.split("@")[0]}
               </p>
               {d.imbalance > 30 && (
-                <span className="text-[10px] font-medium text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/30 rounded px-1.5 py-0.5">
+                <span className="text-[10px] font-medium text-status-submitted bg-status-submitted/10 rounded px-1.5 py-0.5">
                   Imbalanced
                 </span>
               )}

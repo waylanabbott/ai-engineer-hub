@@ -84,18 +84,18 @@ export default async function AdminPage() {
         </div>
         <div className="glass-card rounded-2xl p-5">
           <div className="flex items-center gap-3 mb-1">
-            <Send className="h-4 w-4 text-amber-500" />
+            <Send className="h-4 w-4 text-status-submitted" />
             <span className="text-xs text-muted-foreground uppercase tracking-wider font-medium">
               Pending Review
             </span>
           </div>
-          <p className="text-2xl font-bold text-amber-600">
+          <p className="text-2xl font-bold text-status-submitted">
             {pendingReviewCount}
           </p>
         </div>
         <div className="glass-card rounded-2xl p-5">
           <div className="flex items-center gap-3 mb-1">
-            <CheckCircle2 className="h-4 w-4 text-green-500" />
+            <CheckCircle2 className="h-4 w-4 text-status-approved" />
             <span className="text-xs text-muted-foreground uppercase tracking-wider font-medium">
               Total Requirements
             </span>
